@@ -164,14 +164,13 @@ export default function ComparePage() {
         </div>
 
         {/* Action Toggle "Only Differences" */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <button
             onClick={() => setOnlyDifferences(!onlyDifferences)}
-            className={`px-5 py-3 rounded-2xl text-xs font-bold flex items-center gap-2 border transition-all shadow-sm ${
-              onlyDifferences
+            className={`px-5 py-3 rounded-2xl text-xs font-bold flex items-center gap-2 border transition-all shadow-sm ${onlyDifferences
                 ? 'bg-sky-50 border-sky-400 text-sky-800 shadow-sm ring-2 ring-sky-200'
                 : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-            }`}
+              }`}
           >
             {onlyDifferences ? <EyeOff className="w-4 h-4 text-sky-600" /> : <Eye className="w-4 h-4 text-slate-500" />}
             <span>{onlyDifferences ? 'Đang chỉ xem điểm khác biệt' : 'Chỉ xem điểm khác biệt'}</span>
@@ -260,13 +259,12 @@ export default function ComparePage() {
                 {/* Progressive Single Slot: only 1 slot shown at a time */}
                 {selectedPhones.length < 3 && (
                   <th
-                    className={`p-5 sm:p-6 align-top text-center border-r border-slate-200 last:border-r-0 ${
-                      selectedPhones.length >= 2
+                    className={`p-5 sm:p-6 align-top text-center border-r border-slate-200 last:border-r-0 ${selectedPhones.length >= 2
                         ? 'w-1/4'
                         : selectedPhones.length === 1
-                        ? 'w-1/3 sm:w-1/4'
-                        : 'w-1/2 sm:w-1/3'
-                    }`}
+                          ? 'w-1/3 sm:w-1/4'
+                          : 'w-1/2 sm:w-1/3'
+                      }`}
                   >
                     <button
                       onClick={openPicker}
@@ -326,13 +324,12 @@ export default function ComparePage() {
                       return (
                         <tr
                           key={row.key}
-                          className={`border-b border-slate-200 transition-colors ${
-                            isDifferent
+                          className={`border-b border-slate-200 transition-colors ${isDifferent
                               ? 'bg-sky-50/50 hover:bg-sky-100/50'
                               : isEven
-                              ? 'bg-white hover:bg-slate-50'
-                              : 'bg-slate-50/60 hover:bg-slate-100/70'
-                          }`}
+                                ? 'bg-white hover:bg-slate-50'
+                                : 'bg-slate-50/60 hover:bg-slate-100/70'
+                            }`}
                         >
                           {/* Label Cell */}
                           <td className="p-4 sm:p-5 font-bold text-slate-800 border-r border-slate-200 bg-inherit w-1/4">
@@ -357,13 +354,12 @@ export default function ComparePage() {
                             return (
                               <td
                                 key={phone.id}
-                                className={`p-4 sm:p-5 text-center border-r border-slate-200 last:border-r-0 leading-relaxed w-1/4 ${
-                                  row.highlightPrice
+                                className={`p-4 sm:p-5 text-center border-r border-slate-200 last:border-r-0 leading-relaxed w-1/4 ${row.highlightPrice
                                     ? 'text-amber-700 font-black text-sm sm:text-base'
                                     : isDifferent
-                                    ? 'text-slate-900 font-bold'
-                                    : 'text-slate-600 font-medium'
-                                }`}
+                                      ? 'text-slate-900 font-bold'
+                                      : 'text-slate-600 font-medium'
+                                  }`}
                               >
                                 {val}
                               </td>
@@ -373,13 +369,12 @@ export default function ComparePage() {
                           {/* Empty placeholder cell for the single next slot */}
                           {selectedPhones.length < 3 && (
                             <td
-                              className={`p-4 sm:p-5 text-center text-slate-300 font-medium border-r border-slate-200 last:border-r-0 ${
-                                selectedPhones.length >= 2
+                              className={`p-4 sm:p-5 text-center text-slate-300 font-medium border-r border-slate-200 last:border-r-0 ${selectedPhones.length >= 2
                                   ? 'w-1/4'
                                   : selectedPhones.length === 1
-                                  ? 'w-1/3 sm:w-1/4'
-                                  : 'w-1/2 sm:w-1/3'
-                              }`}
+                                    ? 'w-1/3 sm:w-1/4'
+                                    : 'w-1/2 sm:w-1/3'
+                                }`}
                             >
                               -
                             </td>
@@ -398,7 +393,7 @@ export default function ComparePage() {
       {/* Modal Add / Select Phone to Compare */}
       {showAddPicker && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 max-w-2xl w-full shadow-2xl flex flex-col max-h-[90vh]">
+          <div className="bg-white border border-slate-200 rounded-3xl p-4 sm:p-7 max-w-2xl w-full shadow-2xl flex flex-col max-h-[90vh]">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-3">
@@ -443,17 +438,15 @@ export default function ComparePage() {
                       key={storage}
                       type="button"
                       onClick={() => setSelectedStorage(storage)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                        isSelected
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${isSelected
                           ? 'btn-gold text-white shadow-sm ring-2 ring-amber-300'
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
-                      }`}
+                        }`}
                     >
                       <span>{storage === 'All' ? 'Tất Cả Dung Lượng' : storage}</span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
-                          isSelected ? 'bg-black/20 text-white' : 'bg-white text-slate-600 border border-slate-200'
-                        }`}
+                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${isSelected ? 'bg-black/20 text-white' : 'bg-white text-slate-600 border border-slate-200'
+                          }`}
                       >
                         {count}
                       </span>
@@ -475,8 +468,8 @@ export default function ComparePage() {
                   const matchedCap =
                     selectedStorage !== 'All'
                       ? (phone.capacities || []).find((c) =>
-                          c.size.toLowerCase().includes(selectedStorage.toLowerCase())
-                        )
+                        c.size.toLowerCase().includes(selectedStorage.toLowerCase())
+                      )
                       : null;
                   const displayPrice = matchedCap ? matchedCap.price : phone.capacities?.[0]?.price || 0;
 
@@ -484,20 +477,18 @@ export default function ComparePage() {
                     <div
                       key={phone.id}
                       onClick={() => togglePickerPhone(phone.id)}
-                      className={`flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer transition-all ${
-                        isChecked
+                      className={`flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer transition-all ${isChecked
                           ? 'bg-amber-50/80 border-amber-500 ring-2 ring-amber-200/80 shadow-sm'
                           : 'bg-white hover:bg-slate-50 border-slate-200 hover:border-slate-300'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         {/* Custom Checkbox */}
                         <div
-                          className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all shrink-0 ${
-                            isChecked
+                          className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all shrink-0 ${isChecked
                               ? 'bg-amber-600 border-amber-600 text-white shadow-sm'
                               : 'border-slate-300 bg-white hover:border-amber-400'
-                          }`}
+                            }`}
                         >
                           {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                         </div>
@@ -536,11 +527,10 @@ export default function ComparePage() {
                               return (
                                 <span
                                   key={c.size}
-                                  className={`text-[10px] px-1.5 py-0.2 rounded font-medium ${
-                                    isMatch
+                                  className={`text-[10px] px-1.5 py-0.2 rounded font-medium ${isMatch
                                       ? 'bg-amber-600 text-white font-bold'
                                       : 'bg-slate-100 text-slate-600'
-                                  }`}
+                                    }`}
                                 >
                                   {c.size}
                                 </span>
@@ -560,11 +550,10 @@ export default function ComparePage() {
                           </span>
                         )}
                         <span
-                          className={`inline-block text-[10px] sm:text-[11px] font-bold mt-1 px-2.5 py-0.5 rounded-lg transition-colors ${
-                            isChecked
+                          className={`inline-block text-[10px] sm:text-[11px] font-bold mt-1 px-2.5 py-0.5 rounded-lg transition-colors ${isChecked
                               ? 'bg-amber-600 text-white shadow-sm'
                               : 'bg-slate-100 text-slate-600'
-                          }`}
+                            }`}
                         >
                           {isChecked ? '✓ Đã tích chọn' : '+ Tích chọn'}
                         </span>
@@ -581,11 +570,10 @@ export default function ComparePage() {
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-slate-700">Đã tích chọn:</span>
                   <span
-                    className={`text-xs font-black px-2 py-0.5 rounded-lg ${
-                      tempSelectedIds.length >= 2
+                    className={`text-xs font-black px-2 py-0.5 rounded-lg ${tempSelectedIds.length >= 2
                         ? 'bg-amber-100 text-amber-800'
                         : 'bg-slate-100 text-slate-600'
-                    }`}
+                      }`}
                   >
                     {tempSelectedIds.length}/3 máy
                   </span>
@@ -626,11 +614,10 @@ export default function ComparePage() {
                   type="button"
                   disabled={tempSelectedIds.length < 2}
                   onClick={handleStartCompare}
-                  className={`flex-1 sm:flex-initial px-6 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all shadow-md ${
-                    tempSelectedIds.length >= 2
+                  className={`flex-1 sm:flex-initial px-6 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all shadow-md ${tempSelectedIds.length >= 2
                       ? 'btn-gold text-white hover:opacity-90 cursor-pointer shadow-amber-500/20 hover:scale-[1.02]'
                       : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                  }`}
+                    }`}
                 >
                   <Scale className="w-4 h-4 text-white" />
                   <span>So Sánh Ngay ({tempSelectedIds.length} máy)</span>

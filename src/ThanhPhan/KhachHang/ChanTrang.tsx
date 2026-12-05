@@ -15,7 +15,7 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="app-footer bg-gradient-to-r from-amber-50/95 via-orange-50/90 to-rose-50/95 border-t-2 border-amber-300 text-slate-700 text-xs mt-24 relative overflow-hidden shadow-[0_-15px_40px_rgba(245,158,11,0.15)]">
+    <footer className="app-footer bg-gradient-to-r from-amber-50/95 via-orange-50/90 to-rose-50/95 border-t-2 border-amber-300 text-slate-700 text-xs mt-14 sm:mt-24 relative overflow-hidden shadow-[0_-15px_40px_rgba(245,158,11,0.15)]">
       {/* Radiant Gold Metallic Top Divider Line - Distinct Separation */}
       <div className="w-full h-1.5 bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 shadow-sm" />
 
@@ -209,11 +209,11 @@ export default function Footer() {
 
       {/* Bottom Bar - Warm Amber Copyright Section */}
       <div className="footer-bottom-bar bg-amber-100/70 border-t border-amber-200/80 py-6 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-600 font-semibold">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-3 text-xs text-slate-600 font-semibold">
           <span>
             © 2026 <strong className="text-slate-900 font-black">iShop Huy Hoàng</strong> - Đỉnh Cao Công Nghệ &amp; Dịch Vụ Chuyên Nghiệp
           </span>
-          <div className="flex items-center gap-4 text-[11px] text-slate-500">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
             <span>Bảo mật thông tin 100%</span>
             <span>•</span>
             <span>Hệ thống phân phối Apple chính hãng</span>

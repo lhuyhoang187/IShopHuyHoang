@@ -111,7 +111,7 @@ export default function AccessoryDetailPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 text-center text-xs text-slate-600">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-center text-xs text-slate-600">
             <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
               <ShieldCheck className="w-5 h-5 mx-auto text-emerald-600 mb-1" />
               <span className="font-bold block text-slate-900">Bảo Hành 12T</span>
@@ -146,7 +146,7 @@ export default function AccessoryDetailPage() {
 
           {/* Pricing Box */}
           <div className="p-5 sm:p-6 rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50/80 via-emerald-50/30 to-white shadow-md space-y-3">
-            <div className="flex items-baseline justify-between gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
               <div>
                 {accessory.originalPrice > accessory.sellingPrice && (
                   <span className="text-xs text-slate-400 line-through block font-medium">
@@ -275,11 +275,10 @@ export default function AccessoryDetailPage() {
 
             {toastMessage && (
               <div
-                className={`p-3.5 text-xs font-semibold rounded-xl text-center shadow-lg flex items-center justify-center gap-2 border animate-in fade-in duration-200 ${
-                  toastMessage.type === 'error'
+                className={`p-3.5 text-xs font-semibold rounded-xl text-center shadow-lg flex items-center justify-center gap-2 border animate-in fade-in duration-200 ${toastMessage.type === 'error'
                     ? 'bg-red-950 text-red-100 border-red-500'
                     : 'bg-emerald-600 text-white border-emerald-400'
-                }`}
+                  }`}
               >
                 {toastMessage.type === 'error' ? (
                   <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />

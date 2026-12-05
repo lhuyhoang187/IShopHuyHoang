@@ -247,7 +247,7 @@ export default function InventoryPhonesPage() {
   return (
     <div className="space-y-6">
       {toastMsg && (
-        <div className="fixed top-20 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-emerald-500/40 text-xs font-bold flex items-center gap-2.5 animate-in fade-in">
+        <div className="fixed top-20 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-emerald-500/40 text-xs font-bold flex items-center gap-2.5 animate-in fade-in sm:max-w-md">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{toastMsg}</span>
         </div>
@@ -331,7 +331,7 @@ export default function InventoryPhonesPage() {
 
       {/* MODE TABS: View by Product Variants (Color/Capacity) vs. View by IMEI */}
       <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-        <div className="flex items-center gap-2 text-xs font-bold">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
           <button
             type="button"
             onClick={() => setActiveView('variants')}
@@ -493,7 +493,7 @@ export default function InventoryPhonesPage() {
           {/* COMPACT LIST VIEW TABLE (Tối ưu giao diện & form chữ thanh thoát, chuẩn ERP Apple Store) */}
           <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full min-w-[900px] text-left border-collapse">
                 <thead className="bg-slate-50 text-slate-700 uppercase text-[11px] font-bold tracking-wider border-b border-slate-200">
                   <tr>
                     <th className="py-3.5 px-4 whitespace-nowrap w-[26%]">Dòng Máy &amp; Thương Hiệu</th>
@@ -788,7 +788,7 @@ export default function InventoryPhonesPage() {
           {/* IMEI Stock Table */}
           <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
             <div className="overflow-x-auto max-h-[calc(100vh-270px)] overflow-y-auto">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+              <table className="w-full min-w-[820px] text-left text-xs sm:text-sm border-collapse">
                 <thead className="bg-slate-100/95 backdrop-blur-md text-slate-700 uppercase text-[11px] font-bold border-b border-slate-200 sticky top-0 z-20 shadow-sm">
                   <tr>
                     <th className="p-4 whitespace-nowrap bg-slate-100">Số IMEI (15 Chữ Số)</th>

@@ -32,7 +32,7 @@ function calculateTimeRemaining(endDateStr: string) {
   return { isExpired: false, days, hours, minutes, seconds };
 }
 
-export function PromoQRSection() {
+export function PromoQRSection({ allowCreate = false }: { allowCreate?: boolean }) {
   const [promos, setPromos] = useState<PromoQRCode[]>([]);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [showSetupModal, setShowSetupModal] = useState(false);
@@ -108,8 +108,8 @@ export function PromoQRSection() {
             <QrCode className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-extrabold text-slate-900 text-lg">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-extrabold text-slate-900 text-base sm:text-lg">
                 Mã QR Khuyến Mãi Flash Sale (Thời Gian Thực)
               </h3>
               <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-bold animate-pulse">
@@ -122,14 +122,16 @@ export function PromoQRSection() {
           </div>
         </div>
 
-        {/* Nút Setup thêm mã QR */}
-        <button
-          onClick={() => setShowSetupModal(true)}
-          className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer"
-        >
-          <Settings className="w-3.5 h-3.5 text-amber-400" />
-          <span>Setup Thời Gian & Thêm Mã QR</span>
-        </button>
+        {/* Nút Setup thêm mã QR (chỉ hiển thị cho Quản trị viên) */}
+        {allowCreate && (
+          <button
+            onClick={() => setShowSetupModal(true)}
+            className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm cursor-pointer shrink-0"
+          >
+            <Settings className="w-3.5 h-3.5 text-amber-400" />
+            <span>Setup Thời Gian &amp; Thêm Mã QR</span>
+          </button>
+        )}
       </div>
 
       {/* Grid danh sách Mã QR Khuyến Mãi */}
@@ -255,9 +257,9 @@ export function PromoQRSection() {
       </div>
 
       {/* Modal Setup QR Code Khuyến Mãi */}
-      {showSetupModal && (
+      {allowCreate && showSetupModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl p-6 sm:p-7 max-w-lg w-full space-y-5 shadow-2xl">
+          <div className="bg-white rounded-3xl p-5 sm:p-7 max-w-lg w-full max-h-[90vh] overflow-y-auto space-y-5 shadow-2xl">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h4 className="font-extrabold text-slate-900 text-base flex items-center gap-2">
                 <Settings className="w-5 h-5 text-blue-600" />
@@ -296,7 +298,7 @@ export function PromoQRSection() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">Loại Giảm Giá:</label>
                   <select
@@ -319,7 +321,7 @@ export function PromoQRSection() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">Đơn Hàng Tối Thiểu:</label>
                   <input autoComplete="off"

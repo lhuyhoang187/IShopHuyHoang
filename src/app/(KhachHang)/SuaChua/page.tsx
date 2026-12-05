@@ -418,7 +418,7 @@ export default function RepairPriceListPage() {
           origin: { y: 0.6 },
           colors: ['#e2b774', '#10b981', '#3b82f6', '#f59e0b'],
         });
-      } catch {}
+      } catch { }
 
       setBookingSuccess(true);
     } catch (err) {
@@ -470,31 +470,28 @@ export default function RepairPriceListPage() {
           <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto">
             <button
               onClick={() => setActiveTab('all')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                activeTab === 'all'
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${activeTab === 'all'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               Tất cả hãng
             </button>
             <button
               onClick={() => setActiveTab('iphone')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                activeTab === 'iphone'
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${activeTab === 'iphone'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               Apple iPhone
             </button>
             <button
               onClick={() => setActiveTab('samsung')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                activeTab === 'samsung'
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${activeTab === 'samsung'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               Samsung Galaxy
             </button>
@@ -535,7 +532,7 @@ export default function RepairPriceListPage() {
 
         <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm">
+            <table className="w-full min-w-[680px] text-left text-xs sm:text-sm">
               <thead className="bg-slate-50 text-slate-700 uppercase text-[11px] font-bold border-b border-slate-200">
                 <tr>
                   <th className="p-4">Dịch Vụ Sửa Chữa</th>
@@ -781,7 +778,7 @@ export default function RepairPriceListPage() {
                   </div>
 
                   {/* Tầng 1: Chọn Hãng / Thương hiệu (Thanh chọn 4 nút gọn gàng) */}
-                  <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-100 border border-slate-200 text-xs">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200 text-xs">
                     {[
                       { key: 'Apple', label: 'Apple', sub: 'iPhone/iPad' },
                       { key: 'Samsung', label: 'Samsung', sub: 'Galaxy/Fold' },
@@ -803,14 +800,13 @@ export default function RepairPriceListPage() {
                           }
                           setIsDeviceDropdownOpen(false);
                         }}
-                        className={`py-2 px-1 rounded-xl text-center transition-all cursor-pointer ${
-                          selectedBrand === b.key
+                        className={`py-2 px-1 rounded-xl text-center transition-all cursor-pointer ${selectedBrand === b.key
                             ? 'bg-white text-slate-900 font-black shadow-sm border border-slate-200'
                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50 font-semibold'
-                        }`}
+                          }`}
                       >
                         <span className="block font-bold truncate">{b.label}</span>
-                        <span className="text-[10px] text-slate-400 block font-normal truncate hidden sm:block">{b.sub}</span>
+                        <span className="hidden sm:block text-[10px] text-slate-400 font-normal truncate">{b.sub}</span>
                       </button>
                     ))}
                   </div>
@@ -872,11 +868,10 @@ export default function RepairPriceListPage() {
                                       setIsDeviceDropdownOpen(false);
                                       setDeviceSearchQuery('');
                                     }}
-                                    className={`w-full px-3 py-2 rounded-xl text-left text-xs font-bold transition-all flex items-center justify-between cursor-pointer ${
-                                      isSelected
+                                    className={`w-full px-3 py-2 rounded-xl text-left text-xs font-bold transition-all flex items-center justify-between cursor-pointer ${isSelected
                                         ? 'bg-amber-500 text-slate-950 font-black'
                                         : 'hover:bg-slate-100 text-slate-700'
-                                    }`}
+                                      }`}
                                   >
                                     <span className="truncate">{dev.name}</span>
                                     {isSelected && <Check className="w-4 h-4 shrink-0 text-slate-950 ml-2" />}
@@ -998,11 +993,10 @@ export default function RepairPriceListPage() {
                                 key={c.id}
                                 type="button"
                                 onClick={() => setSelectedServiceCategory(c.id)}
-                                className={`px-2.5 py-1 rounded-lg font-bold shrink-0 cursor-pointer transition-colors ${
-                                  selectedServiceCategory === c.id
+                                className={`px-2.5 py-1 rounded-lg font-bold shrink-0 cursor-pointer transition-colors ${selectedServiceCategory === c.id
                                     ? 'bg-slate-900 text-white'
                                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                                }`}
+                                  }`}
                               >
                                 {c.label}
                               </button>
@@ -1023,11 +1017,10 @@ export default function RepairPriceListPage() {
                                   setIsServiceDropdownOpen(false);
                                   setServiceSearchQuery('');
                                 }}
-                                className={`w-full px-3 py-2 rounded-xl text-left text-xs transition-all flex items-center justify-between cursor-pointer ${
-                                  isSelected
+                                className={`w-full px-3 py-2 rounded-xl text-left text-xs transition-all flex items-center justify-between cursor-pointer ${isSelected
                                     ? 'bg-amber-500 text-slate-950 font-bold'
                                     : 'hover:bg-slate-100 text-slate-700'
-                                }`}
+                                  }`}
                               >
                                 <div className="min-w-0 pr-2">
                                   <span className="font-bold block truncate">{srv.name}</span>
@@ -1077,43 +1070,40 @@ export default function RepairPriceListPage() {
                     <label className="text-slate-700 font-bold mb-1.5 block">
                       Ngày hẹn mang máy (Chọn ngày nhanh từ danh sách): *
                     </label>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <button
                         type="button"
                         onClick={() => setBookingForm({ ...bookingForm, date: getTodayStr() })}
-                        className={`py-2.5 px-2 rounded-xl text-xs font-bold border transition-all text-center cursor-pointer ${
-                          bookingForm.date === getTodayStr()
+                        className={`py-2.5 px-2 rounded-xl text-xs font-bold border transition-all text-center cursor-pointer ${bookingForm.date === getTodayStr()
                             ? 'bg-amber-500 text-slate-950 border-amber-600 shadow-xs'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                        }`}
+                          }`}
                       >
                         Hôm nay ({formatDateDisplay(new Date())})
                       </button>
                       <button
                         type="button"
                         onClick={() => setBookingForm({ ...bookingForm, date: getTomorrowStr() })}
-                        className={`py-2.5 px-2 rounded-xl text-xs font-bold border transition-all text-center cursor-pointer ${
-                          bookingForm.date === getTomorrowStr()
+                        className={`py-2.5 px-2 rounded-xl text-xs font-bold border transition-all text-center cursor-pointer ${bookingForm.date === getTomorrowStr()
                             ? 'bg-amber-500 text-slate-950 border-amber-600 shadow-xs'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                        }`}
+                          }`}
                       >
                         Ngày mai ({formatDateDisplay(new Date(Date.now() + 86400000))})
                       </button>
                       <button
                         type="button"
                         onClick={() => setBookingForm({ ...bookingForm, date: getDayAfterStr() })}
-                        className={`py-2.5 px-2 rounded-xl text-xs font-bold border transition-all text-center cursor-pointer ${
-                          bookingForm.date === getDayAfterStr()
+                        className={`py-2.5 px-2 rounded-xl text-xs font-bold border transition-all text-center cursor-pointer ${bookingForm.date === getDayAfterStr()
                             ? 'bg-amber-500 text-slate-950 border-amber-600 shadow-xs'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                        }`}
+                          }`}
                       >
                         Ngày mốt ({formatDateDisplay(new Date(Date.now() + 172800000))})
                       </button>
                     </div>
 
-                    <div className="mt-2 flex items-center gap-2">
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
                       <span className="text-[11px] text-slate-500">Hoặc chọn ngày khác:</span>
                       <input autoComplete="off"
                         type="date"
@@ -1145,7 +1135,7 @@ export default function RepairPriceListPage() {
 
                 {/* 5. Mô tả tình trạng lỗi của máy: DẠNG LIST ĐỂ KHÁCH CHỌN */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <label className="text-slate-700 font-bold block">
                       Mô tả tình trạng lỗi của máy (Chọn 1 hoặc nhiều triệu chứng từ danh sách): *
                     </label>
@@ -1162,11 +1152,10 @@ export default function RepairPriceListPage() {
                           key={sym.id}
                           type="button"
                           onClick={() => toggleSymptom(sym.title)}
-                          className={`p-2.5 rounded-xl text-left border transition-all flex items-start gap-2.5 cursor-pointer ${
-                            isSelected
+                          className={`p-2.5 rounded-xl text-left border transition-all flex items-start gap-2.5 cursor-pointer ${isSelected
                               ? 'bg-amber-500 text-slate-950 font-bold border-amber-600 shadow-xs'
                               : 'bg-white text-slate-700 hover:bg-slate-100 border-slate-200'
-                          }`}
+                            }`}
                         >
                           <span className="text-base shrink-0">{sym.icon || '📱'}</span>
                           <div className="flex-1 min-w-0">

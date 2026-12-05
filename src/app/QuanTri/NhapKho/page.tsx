@@ -956,7 +956,7 @@ export default function AdminRestockPage() {
 
         {/* Right Column: Model Selection & Clean Variant Controls */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-5 sticky top-24">
+          <div className="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5 lg:sticky lg:top-24">
             {/* Header section 3 */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
@@ -1028,7 +1028,7 @@ export default function AdminRestockPage() {
             {/* 2. CHỌN DÒNG MÁY (PHÂN LOẠI RÕ RÀNG THEO HÃNG ĐÃ CHỌN)   */}
             {/* ======================================================== */}
             <div className="space-y-1.5 text-xs">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="text-slate-700 font-bold block">
                   2. Chọn Dòng Máy{' '}
                   {selectedBrand !== 'all' ? (
@@ -1070,7 +1070,7 @@ export default function AdminRestockPage() {
               </div>
 
               {filteredPhonesByBrand.length === 0 ? (
-                <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between gap-3">
+                <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span>
                     Chưa có dòng máy nào khớp bộ lọc của hãng <strong>{selectedBrand}</strong>.
                   </span>
@@ -1106,8 +1106,8 @@ export default function AdminRestockPage() {
             {/* 3. CHỌN DUNG LƯỢNG (128GB, 256GB, 512GB, 1TB, 2TB)       */}
             {/* ======================================================== */}
             <div className="space-y-2 text-xs">
-              <div className="flex items-center justify-between">
-                <label className="text-slate-700 font-bold block flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="text-slate-700 font-bold flex items-center gap-1.5">
                   <HardDrive className="w-3.5 h-3.5 text-blue-600" />
                   <span>3. Chọn Dung Lượng (Bộ nhớ trong) *:</span>
                 </label>
@@ -1142,7 +1142,7 @@ export default function AdminRestockPage() {
             {/* ======================================================== */}
             <div className="space-y-2 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <label className="text-slate-700 font-bold block flex items-center gap-1.5">
+                <label className="text-slate-700 font-bold flex items-center gap-1.5">
                   <Palette className="w-3.5 h-3.5 text-emerald-600" />
                   <span>4. Chọn Màu Sắc Máy *:</span>
                 </label>
@@ -1187,9 +1187,9 @@ export default function AdminRestockPage() {
             {/* 5. HÌNH ẢNH SẢN PHẨM THEO MÀU (TẢI TỪ MÁY LÊN)          */}
             {/* ======================================================== */}
             <div className="space-y-2 text-xs">
-              <label className="text-slate-700 font-bold block flex items-center gap-1.5">
+              <label className="text-slate-700 font-bold flex items-center gap-1.5">
                 <ImageIcon className="w-3.5 h-3.5 text-blue-600" />
-                <span>5. Hình Ảnh Sản Phẩm Theo Màu "{color}" (Tải Từ Máy Lên):</span>
+                <span>5. Hình Ảnh Sản Phẩm Theo Màu &quot;{color}&quot; (Tải Từ Máy Lên):</span>
               </label>
 
               <input
@@ -1520,7 +1520,7 @@ export default function AdminRestockPage() {
       {/* ======================================================== */}
       {isAddColorModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl space-y-4">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <div>
                 <h3 className="font-black text-slate-900 text-base flex items-center gap-2">

@@ -209,7 +209,7 @@ export default function PhoneDetailPage() {
           </div>
 
           {/* Color Thumbnails Selector */}
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
             {phone.colors.map((c) => {
               const isColOut = Boolean(c.isOutOfStock || c.stock === 0);
               return (
@@ -247,7 +247,7 @@ export default function PhoneDetailPage() {
           </div>
 
           {/* Value Commitments */}
-          <div className="grid grid-cols-3 gap-3 pt-2 text-center text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-2 text-center text-xs">
             <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
               <ShieldCheck className="w-5 h-5 mx-auto text-amber-600 mb-1" />
               <span className="font-bold block text-slate-900">Bảo Hành 12T</span>
@@ -281,8 +281,8 @@ export default function PhoneDetailPage() {
           </div>
 
           {/* Luxury Pricing Box with Live Stock Status */}
-          <div className="bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-white p-5 sm:p-6 rounded-3xl border border-amber-200 shadow-md space-y-3">
-            <div className="flex items-baseline justify-between">
+          <div className="bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-white p-4 sm:p-6 rounded-3xl border border-amber-200 shadow-md space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
               <div>
                 {selectedCapacity.originalPrice > finalPrice && (
                   <span className="text-xs text-slate-400 line-through block font-medium">
@@ -350,7 +350,7 @@ export default function PhoneDetailPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
               {phone.capacities.map((cap) => {
                 const isSelected = selectedCapacity.size === cap.size;
                 const diff = cap.price - phone.capacities[0].price;
@@ -424,7 +424,7 @@ export default function PhoneDetailPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {phone.colors.map((c) => {
                 const isSelected = selectedColor.id === c.id;
 

@@ -451,7 +451,7 @@ export default function InventoryAccessoriesPage() {
     <div className="space-y-6">
       {/* Toast Notice */}
       {toastMsg && (
-        <div className="fixed top-20 right-6 z-50 p-4 rounded-2xl bg-emerald-600 text-white shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-top-4">
+        <div className="fixed top-20 left-4 right-4 sm:left-auto sm:right-6 z-50 p-4 rounded-2xl bg-emerald-600 text-white shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-top-4 sm:max-w-md">
           <CheckCircle2 className="w-5 h-5 shrink-0" />
           <span className="text-xs sm:text-sm font-bold">{toastMsg}</span>
         </div>
@@ -530,23 +530,23 @@ export default function InventoryAccessoriesPage() {
 
       {/* Thống kê nhanh kho phụ kiện */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs min-w-0">
           <span className="text-[11px] text-slate-500 font-bold block">Tổng mã phụ kiện</span>
-          <span className="text-xl font-black text-slate-900 font-mono mt-0.5 block">{accessories.length} mã</span>
+          <span className="text-base sm:text-xl font-black text-slate-900 font-mono mt-0.5 block break-words">{accessories.length} mã</span>
         </div>
-        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs min-w-0">
           <span className="text-[11px] text-slate-500 font-bold block">Tổng số lượng tồn</span>
-          <span className="text-xl font-black text-emerald-700 font-mono mt-0.5 block">{totalStockCount} cái</span>
+          <span className="text-base sm:text-xl font-black text-emerald-700 font-mono mt-0.5 block break-words">{totalStockCount} cái</span>
         </div>
-        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs min-w-0">
           <span className="text-[11px] text-slate-500 font-bold block">Tổng giá trị tồn (Giá vốn)</span>
-          <span className="text-xl font-black text-cyan-800 font-mono mt-0.5 block">
+          <span className="text-base sm:text-xl font-black text-cyan-800 font-mono mt-0.5 block break-words">
             {isCashier ? '*** Ẩn' : formatVND(totalInventoryValue)}
           </span>
         </div>
-        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+        <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs min-w-0">
           <span className="text-[11px] text-slate-500 font-bold block">Dự kiến thu hồi (Bán lẻ)</span>
-          <span className="text-xl font-black text-amber-700 font-mono mt-0.5 block">{formatVND(totalRetailValue)}</span>
+          <span className="text-base sm:text-xl font-black text-amber-700 font-mono mt-0.5 block break-words">{formatVND(totalRetailValue)}</span>
         </div>
       </div>
 
@@ -632,7 +632,7 @@ export default function InventoryAccessoriesPage() {
       {/* Accessories Table */}
       <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
         <div className="overflow-x-auto max-h-[calc(100vh-270px)] overflow-y-auto">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse">
+          <table className="w-full min-w-[880px] text-left text-xs sm:text-sm border-collapse">
             <thead className="bg-slate-100/95 backdrop-blur-md text-slate-700 uppercase text-[11px] font-bold border-b border-slate-200 sticky top-0 z-20 shadow-sm">
               <tr>
                 <th className="p-4 whitespace-nowrap bg-slate-100">Hình Ảnh &amp; Barcode</th>
@@ -713,7 +713,7 @@ export default function InventoryAccessoriesPage() {
                           <div className="flex items-center justify-end gap-1">
                             <input autoComplete="off"
                               type="number"
-                              step="10000"
+                              min={0}
                               value={quickTempPrice}
                               onChange={(e) => setQuickTempPrice(Number(e.target.value))}
                               className="w-28 p-1.5 bg-emerald-50 border-2 border-emerald-400 rounded-lg text-right font-bold text-xs"

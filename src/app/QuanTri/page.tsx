@@ -744,7 +744,7 @@ export default function AdminUnifiedPage() {
 
           {/* 3 Revenue Stream Breakdown Cards */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
                 <Store className="w-4 h-4 text-cyan-600" />
                 <span>Phân Tách Doanh Thu 3 Mảng Kinh Doanh Cốt Lõi</span>
@@ -833,8 +833,8 @@ export default function AdminUnifiedPage() {
           {/* Two Columns: Recent Invoices & Active Repair Queue */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Recent POS Sales Invoices */}
-            <div className="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+            <div className="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
                 <h3 className="text-sm font-black text-slate-900 flex items-center gap-2">
                   <ShoppingCart className="w-4 h-4 text-emerald-600" />
                   <span>Hóa Đơn Bán Hàng Gần Nhất</span>
@@ -878,8 +878,8 @@ export default function AdminUnifiedPage() {
             </div>
 
             {/* Active Repair Tickets */}
-            <div className="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+            <div className="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
                 <h3 className="text-sm font-black text-slate-900 flex items-center gap-2">
                   <Wrench className="w-4 h-4 text-amber-600" />
                   <span>Tiến Độ Phiếu Sửa Chữa Tại Quầy</span>
@@ -962,7 +962,7 @@ export default function AdminUnifiedPage() {
           </div>
 
           {/* 4 Cards: Phone / Accessory / Repair / Total Gross Profit */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {/* Phone Profit */}
             <div className="bg-white rounded-3xl p-6 border border-slate-200 hover:border-cyan-400 hover:shadow-md transition-all shadow-sm space-y-3">
               <div className="flex items-center justify-between">
@@ -1077,7 +1077,7 @@ export default function AdminUnifiedPage() {
             </h3>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-sm">
+              <table className="w-full min-w-[680px] text-left text-xs sm:text-sm">
                 <thead className="bg-slate-50 text-slate-600 uppercase text-[11px] border-b border-slate-200 font-bold">
                   <tr>
                     <th className="p-3.5">Mảng Kinh Doanh</th>
@@ -1230,7 +1230,7 @@ export default function AdminUnifiedPage() {
               </h2>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 onClick={() => exportCashbookCsv(filteredEntries)}
                 className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition-all shadow-sm"
@@ -1311,7 +1311,7 @@ export default function AdminUnifiedPage() {
               />
             </div>
 
-            <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl text-xs font-bold">
+            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-2xl text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setTypeFilter('all')}
@@ -1348,7 +1348,7 @@ export default function AdminUnifiedPage() {
           {/* Cashbook Entries Table */}
           <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-sm">
+              <table className="w-full min-w-[680px] text-left text-xs sm:text-sm">
                 <thead className="bg-slate-50 text-slate-600 uppercase text-[11px] border-b border-slate-200 font-bold">
                   <tr>
                     <th className="p-4">Mã Phiếu &amp; Thời Gian</th>
@@ -1423,7 +1423,7 @@ export default function AdminUnifiedPage() {
       {/* Manual Entry Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl space-y-4">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <h3 className="font-black text-slate-900 text-base flex items-center gap-2">
                 <Receipt className="w-5 h-5 text-emerald-600" />

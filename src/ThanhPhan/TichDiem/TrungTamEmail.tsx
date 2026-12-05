@@ -58,12 +58,12 @@ export function EmailHubSection({
             <Mail className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-extrabold text-slate-900 text-lg">
-                Hòm Thư Điện Tử & Thông Báo Dịch Vụ
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-extrabold text-slate-900 text-base sm:text-lg">
+                Hòm Thư Điện Tử &amp; Thông Báo Dịch Vụ
               </h3>
               <span className="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold">
-                E-INVOICE & NOTIFICATIONS
+                E-INVOICE &amp; NOTIFICATIONS
               </span>
             </div>
             <p className="text-xs text-slate-500">
@@ -72,7 +72,7 @@ export function EmailHubSection({
           </div>
         </div>
 
-        <div className="text-xs text-slate-500 font-mono">
+        <div className="text-xs text-slate-500 font-mono break-all">
           Email nhận thư: <strong className="text-slate-900">{customerEmail || `${customerPhone}@customer.ishop.vn`}</strong>
         </div>
       </div>
@@ -166,15 +166,15 @@ export function EmailHubSection({
             </div>
 
             {/* Email Body HTML */}
-            <div className="p-6 overflow-y-auto bg-slate-100 flex-1 flex justify-center">
+            <div className="p-3 sm:p-6 overflow-auto bg-slate-100 flex-1 flex justify-center">
               <div
-                className="w-full max-w-xl bg-white shadow-sm rounded-xl overflow-hidden"
+                className="w-full max-w-xl bg-white shadow-sm rounded-xl overflow-x-auto"
                 dangerouslySetInnerHTML={{ __html: selectedEmail.htmlContent }}
               />
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-white border-t border-slate-200 flex justify-between items-center text-xs">
+            <div className="p-4 bg-white border-t border-slate-200 flex flex-wrap justify-between items-center gap-2 text-xs">
               <span className="text-slate-500 font-mono">
                 Gửi lúc: {new Date(selectedEmail.sentAt).toLocaleString('vi-VN')}
               </span>

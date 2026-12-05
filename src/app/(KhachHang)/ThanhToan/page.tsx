@@ -401,7 +401,7 @@ export default function CheckoutPage() {
               <span className="text-xs text-slate-600">Quét mã bằng app ngân hàng bất kỳ</span>
             </div>
 
-            <div className="w-60 h-60 bg-white p-2.5 rounded-2xl mx-auto border-2 border-blue-500/40 shadow-md">
+            <div className="w-48 h-48 sm:w-60 sm:h-60 bg-white p-2.5 rounded-2xl mx-auto border-2 border-blue-500/40 shadow-md">
               <img src={qrUrl} alt="VietQR Napas 247" className="w-full h-full object-contain" />
             </div>
 
@@ -581,7 +581,7 @@ export default function CheckoutPage() {
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs">
+              <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 text-emerald-800 font-medium">
                   <UserCheck className="w-4 h-4 text-emerald-600" />
                   <span>
@@ -724,7 +724,7 @@ export default function CheckoutPage() {
                   Quý khách đang chọn chế độ <strong>Đặt Trước Giữ Máy Đợt 1</strong>. Theo quy định thực tế các chuỗi bán lẻ Apple Flagship (TopZone, FPT Shop), quý khách có thể chọn tỷ lệ đặt cọc:
                 </p>
 
-                <div className="grid grid-cols-3 gap-2 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
                   {[
                     { pct: 10, label: 'Cọc 10% (Tiêu Chuẩn)' },
                     { pct: 20, label: 'Cọc 20% (Ưu Tiên Đợt 1)' },

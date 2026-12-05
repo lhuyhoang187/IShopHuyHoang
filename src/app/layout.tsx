@@ -1,5 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: "iShop Huy Hoàng - Điện Thoại Mới 100% & Dịch Vụ Sửa Chữa Chuyên Nghiệp",
@@ -13,11 +19,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="vi" className="h-full" suppressHydrationWarning>
+    <html lang="vi" className="h-full overflow-x-clip" suppressHydrationWarning>
       <head>
         <link rel="stylesheet" href="/PhongChu/PhongChu.css" />
       </head>
-      <body className="min-h-full flex flex-col antialiased">
+      <body className="min-h-full flex flex-col antialiased overflow-x-clip">
         {children}
       </body>
     </html>

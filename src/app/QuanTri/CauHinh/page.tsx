@@ -298,8 +298,8 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* 1. Quick Switch Current Role */}
-      <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-        <div className="flex items-center justify-between">
+      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
             <UserCheck className="w-4 h-4 text-blue-600" />
             <span>1. Chọn Vai Trò Làm Việc Hiện Tại (Role Switcher)</span>
@@ -478,7 +478,7 @@ export default function AdminSettingsPage() {
           </div>
 
           {/* Quick Bulk Actions */}
-          <div className="lg:col-span-4 flex items-center justify-end gap-2">
+          <div className="lg:col-span-4 flex flex-wrap items-center justify-start lg:justify-end gap-2">
             <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-200">
               <span className="text-[11px] text-slate-500 px-1 font-semibold">KTV:</span>
               <button
@@ -523,7 +523,7 @@ export default function AdminSettingsPage() {
 
         {/* Matrix Table */}
         <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[780px] text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 uppercase text-[11px] border-b border-slate-200 select-none font-bold">
               <tr>
                 <th className="p-4 w-5/12">Phân Hệ Chức Năng Nghiệp Vụ</th>
@@ -676,7 +676,7 @@ export default function AdminSettingsPage() {
         {/* Modal: Add New Module */}
         {isAddModuleOpen && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl space-y-4 text-slate-800">
+            <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-4 text-slate-800">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h3 className="font-black text-slate-900 text-base flex items-center gap-2">
                   <Shield className="w-5 h-5 text-emerald-600" />
@@ -776,8 +776,8 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* 3. Receipt Template Customization */}
-      <form autoComplete="off" onSubmit={handleSaveStoreInfo} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 text-xs">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+      <form autoComplete="off" onSubmit={handleSaveStoreInfo} className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <h2 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
             <Printer className="w-4 h-4 text-emerald-600" />
             <span>3. Tùy Chỉnh Thông Tin In Hóa Đơn Nhiệt K80 &amp; Biên Nhận</span>

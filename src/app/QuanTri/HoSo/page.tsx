@@ -388,7 +388,7 @@ export default function AdminProfilePage() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6 text-slate-800">
+    <div className="max-w-6xl mx-auto px-0 sm:px-2 py-2 sm:py-6 space-y-6 text-slate-800">
       {/* 1. Header Profile Banner */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
@@ -430,7 +430,7 @@ export default function AdminProfilePage() {
                   ● Đang hoạt động
                 </span>
               </div>
-              <p className="text-xs text-slate-500 flex items-center gap-3">
+              <p className="text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="font-mono text-amber-700 font-bold">@{staffUser.username}</span>
                 <span>• {department}</span>
                 {phone && <span className="font-mono font-semibold text-slate-700">• {phone}</span>}
@@ -521,8 +521,8 @@ export default function AdminProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* TAB 1: HỒ SƠ NHÂN SỰ */}
         {activeTab === 'profile' && (
-          <div className="lg:col-span-12 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="lg:col-span-12 bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
                 <User className="w-5 h-5 text-amber-600" />
                 <h2 className="text-base font-black text-slate-900">Chỉnh Sửa Hồ Sơ &amp; Thông Tin Công Tác</h2>
@@ -538,7 +538,7 @@ export default function AdminProfilePage() {
             )}
 
             {/* Quick Avatar Row in Form */}
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
                   {avatar ? (
@@ -702,8 +702,8 @@ export default function AdminProfilePage() {
 
         {/* TAB 2: ĐỔI MẬT KHẨU & BẢO MẬT NỘI BỘ */}
         {activeTab === 'security' && (
-          <div className="lg:col-span-12 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="lg:col-span-12 bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
                 <Lock className="w-5 h-5 text-amber-600" />
                 <h2 className="text-base font-black text-slate-900">Đổi Mật Khẩu Đăng Nhập Hệ Thống</h2>

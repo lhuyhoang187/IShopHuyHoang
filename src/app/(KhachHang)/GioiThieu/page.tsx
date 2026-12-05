@@ -72,38 +72,38 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen text-slate-800 pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-24">
+    <div className="min-h-screen text-slate-800 pt-8 sm:pt-14 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-14 sm:space-y-20">
       {/* 1. HERO BANNER: CÂU CHUYỆN THƯƠNG HIỆU */}
-      <section className="relative rounded-[2.5rem] overflow-hidden p-8 sm:p-16 border border-amber-300/80 shadow-xl bg-gradient-to-br from-white via-amber-50/40 to-orange-50/20">
+      <section className="relative rounded-3xl sm:rounded-[2.5rem] overflow-hidden p-5 sm:p-10 lg:p-16 border border-amber-300/80 shadow-xl bg-gradient-to-br from-white via-amber-50/40 to-orange-50/20">
         {/* Background Ambient Glow */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
 
-        <div className="relative z-10 max-w-4xl space-y-6">
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 font-bold backdrop-blur-md shadow-sm">
-            <Building2 className="w-4 h-4 text-amber-600" />
+        <div className="relative z-10 max-w-4xl space-y-5 sm:space-y-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-amber-50 border border-amber-300 text-[11px] sm:text-sm text-amber-900 font-bold backdrop-blur-md shadow-sm">
+            <Building2 className="w-4 h-4 text-amber-600 shrink-0" />
             <span>CÂU CHUYỆN THƯƠNG HIỆU • HÀNH TRÌNH 10 NĂM UY TÍN</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1] text-slate-900">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] text-slate-900">
             Kiến Tạo Chuẩn Mực <br />
             <span className="text-gradient-gold">Bán Lẻ &amp; Dịch Vụ Apple 2026</span>
           </h1>
 
-          <p className="text-base sm:text-xl text-slate-600 leading-relaxed font-normal max-w-3xl">
+          <p className="text-sm sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal max-w-3xl">
             Được thành lập từ năm 2016 tại TP. Hồ Chí Minh, <strong className="text-slate-900 font-bold">iShop Huy Hoàng</strong> đã phục vụ hơn 50.000 khách hàng với tôn chỉ: <span className="text-slate-900 font-semibold">"Sản phẩm chuẩn mực, kỹ thuật minh bạch và dịch vụ tận tâm"</span>. Chúng tôi không chỉ bán một chiếc iPhone, chúng tôi trao gửi sự an tâm tuyệt đối trong suốt vòng đời sử dụng máy.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
             <Link
               href="/"
-              className="px-8 py-4 rounded-full bg-slate-900 text-white font-black text-sm sm:text-base hover:bg-black transition-all shadow-lg hover:scale-105"
+              className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-slate-900 text-white font-black text-xs sm:text-base hover:bg-black transition-all shadow-lg hover:scale-105"
             >
               Khám Phá iPhone
             </Link>
             <Link
               href="/SuaChua"
-              className="px-8 py-4 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm sm:text-base border border-slate-200 transition-all hover:scale-105 shadow-sm"
+              className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-base border border-slate-200 transition-all hover:scale-105 shadow-sm"
             >
               Đặt Hẹn Sửa Chữa iCare
             </Link>
@@ -111,21 +111,21 @@ export default function AboutPage() {
         </div>
 
         {/* 3 Stats Highlights */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-16 border-t border-amber-200/80 mt-12">
-          <div className="p-6 rounded-2xl bg-white border border-amber-200/80 shadow-sm backdrop-blur-md text-center sm:text-left">
-            <div className="text-4xl sm:text-5xl font-black text-amber-600">10+ Năm</div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-10 sm:pt-14 border-t border-amber-200/80 mt-10 sm:mt-12">
+          <div className="p-5 sm:p-6 rounded-2xl bg-white border border-amber-200/80 shadow-sm backdrop-blur-md text-center sm:text-left">
+            <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-amber-600">10+ Năm</div>
             <div className="text-sm text-slate-800 font-semibold mt-1">Phục vụ tận tâm từ 2016</div>
             <p className="text-xs text-slate-500 mt-2">Hơn một thập kỷ khẳng định thương hiệu uy tín hàng đầu TP.HCM.</p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-amber-200/80 shadow-sm backdrop-blur-md text-center sm:text-left">
-            <div className="text-4xl sm:text-5xl font-black text-emerald-600">50.000+</div>
+          <div className="p-5 sm:p-6 rounded-2xl bg-white border border-amber-200/80 shadow-sm backdrop-blur-md text-center sm:text-left">
+            <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-emerald-600">50.000+</div>
             <div className="text-sm text-slate-800 font-semibold mt-1">Khách hàng tin tưởng</div>
             <p className="text-xs text-slate-500 mt-2">Phục vụ hàng chục ngàn cá nhân, doanh nghiệp và người sáng tạo nội dung.</p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-amber-200/80 shadow-sm backdrop-blur-md text-center sm:text-left">
-            <div className="text-4xl sm:text-5xl font-black text-blue-600">99.8%</div>
+          <div className="p-5 sm:p-6 rounded-2xl bg-white border border-amber-200/80 shadow-sm backdrop-blur-md text-center sm:text-left">
+            <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-blue-600">99.8%</div>
             <div className="text-sm text-slate-800 font-semibold mt-1">Đánh giá hài lòng 5 sao</div>
             <p className="text-xs text-slate-500 mt-2">Chính sách 1 đổi 1 trong 30 ngày và kiểm tra minh bạch trước mắt khách.</p>
           </div>
@@ -177,7 +177,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="relative border-l-2 border-amber-400 ml-4 sm:ml-32 space-y-12 pl-6 sm:pl-10">
+        <div className="relative border-l-2 border-amber-400 ml-3 sm:ml-12 lg:ml-32 space-y-8 sm:space-y-12 pl-6 sm:pl-10">
           {milestones.map((m, idx) => (
             <div key={idx} className="relative group">
               {/* Dot */}

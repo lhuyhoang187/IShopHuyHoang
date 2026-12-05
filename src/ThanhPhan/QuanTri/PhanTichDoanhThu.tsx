@@ -1128,11 +1128,11 @@ export default function RevenueAnalyticsSection({
             </div>
 
             {/* X-Axis Labels */}
-            <div className="flex justify-between gap-2 px-2 pt-2.5 text-slate-600 font-bold text-[11px]">
+            <div className="flex justify-between gap-1 sm:gap-2 px-1 sm:px-2 pt-2.5 text-slate-600 font-bold text-[9px] sm:text-[11px]">
               {chartData.map((item, idx) => (
                 <div
                   key={idx}
-                  className={`flex-1 text-center transition-colors ${
+                  className={`flex-1 text-center truncate transition-colors ${
                     hoveredBarData?.index === idx ? 'text-emerald-700 font-black scale-105' : 'text-slate-500'
                   }`}
                 >
@@ -1142,7 +1142,7 @@ export default function RevenueAnalyticsSection({
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-2 border-t border-slate-200">
             {hoveredBarData !== null && chartData[hoveredBarData.index] ? (
               <span className="text-emerald-700 font-bold flex items-center gap-1.5">
                 <span>
@@ -1172,7 +1172,7 @@ export default function RevenueAnalyticsSection({
               <span className="text-[10px] font-bold text-slate-500 uppercase">100% Tỷ Trọng</span>
             </div>
 
-            <div className="flex items-center gap-5 pt-1 relative">
+            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 pt-1 relative">
               {/* SVG Donut Circle */}
               <div className="relative w-28 h-28 shrink-0 flex items-center justify-center">
                 <svg className="w-full h-full -rotate-90 transform overflow-visible" viewBox="0 0 120 120">
@@ -1273,7 +1273,7 @@ export default function RevenueAnalyticsSection({
               </div>
 
               {/* Legend & Breakdown */}
-              <div className="space-y-2 flex-1 text-xs">
+              <div className="space-y-2 flex-1 w-full text-xs">
                 {/* 1. Máy Mới */}
                 <div
                   onMouseEnter={() => setHoveredDonutSegment('phone')}
@@ -1401,8 +1401,8 @@ export default function RevenueAnalyticsSection({
           </div>
 
           {/* PHẦN 2: BIỂU ĐỒ ĐƯỜNG CONG XU HƯỚNG TĂNG GIẢM */}
-          <div className="bg-slate-50/70 rounded-3xl p-5 border border-slate-200/90 space-y-3 flex-1 flex flex-col justify-between relative">
-            <div className="flex items-center justify-between">
+          <div className="bg-slate-50/70 rounded-3xl p-4 sm:p-5 border border-slate-200/90 space-y-3 flex-1 flex flex-col justify-between relative">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-black text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
                 <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Đường Cong Xu Hướng Tăng Giảm</span>

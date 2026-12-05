@@ -78,7 +78,7 @@ export function IncompleteProfileModal({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-2xl space-y-5">
+      <div className="relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl bg-white border border-slate-200 p-5 sm:p-7 shadow-2xl space-y-5">
         <button
           type="button"
           onClick={onClose}
@@ -117,7 +117,7 @@ export function IncompleteProfileModal({
           </div>
         )}
 
-        <div className="flex items-center gap-2.5 pt-1">
+        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
           <button
             type="button"
             onClick={onClose}

@@ -183,7 +183,7 @@ export default function AdminStaffPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-amber-700 uppercase tracking-wider">Hệ Thống Phân Quyền RBAC</span>
             <span className="text-slate-300">•</span>
             <span className="text-xs text-slate-500 font-medium">Do Chủ Shop Quản Trị Trực Tiếp</span>
@@ -340,7 +340,7 @@ export default function AdminStaffPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[680px] text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 uppercase text-[11px] border-b border-slate-200 font-bold">
               <tr>
                 <th className="p-4 sm:p-5">Nhân Viên</th>
@@ -427,7 +427,7 @@ export default function AdminStaffPage() {
       {/* CREATE STAFF MODAL */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-5 text-slate-800">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-5 text-slate-800">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="font-black text-slate-900 text-lg">Tạo Tài Khoản Nhân Viên Mới</h3>
               <button

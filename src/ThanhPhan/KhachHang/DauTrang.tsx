@@ -132,20 +132,20 @@ export default function Header() {
       <header className="sticky top-0 z-50 shadow-[0_4px_25px_rgba(15,23,42,0.06)] transition-all">
         {/* TẦNG 1: HEADER CHÍNH (TIỆN ÍCH & THƯƠNG HIỆU - Sáng sủa, sang trọng, tinh tế) */}
         <div className="relative z-30 bg-white/95 backdrop-blur-2xl border-b border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between h-20 gap-4">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
               {/* 1. Logo Thương Hiệu Bên Trái */}
-              <Link href="/" className="flex items-center gap-3 shrink-0 group">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-600 p-0.5 shadow-[0_0_20px_rgba(245,158,11,0.25)] group-hover:scale-105 group-hover:shadow-[0_0_30px_rgba(245,158,11,0.4)] transition-all">
-                  <div className="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center">
-                    <Smartphone className="w-5 h-5 text-amber-300 group-hover:rotate-6 transition-transform" />
+              <Link href="/" className="flex items-center gap-2 sm:gap-3 shrink-0 group min-w-0">
+                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-600 p-0.5 shadow-[0_0_20px_rgba(245,158,11,0.25)] group-hover:scale-105 group-hover:shadow-[0_0_30px_rgba(245,158,11,0.4)] transition-all shrink-0">
+                  <div className="w-full h-full bg-slate-900 rounded-[10px] sm:rounded-[14px] flex items-center justify-center">
+                    <Smartphone className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300 group-hover:rotate-6 transition-transform" />
                   </div>
                 </div>
-                <div className="flex flex-col">
-                  <span className="text-lg sm:text-xl font-black tracking-tight text-slate-900 flex items-center gap-1.5 leading-none">
+                <div className="flex flex-col min-w-0">
+                  <span className="text-base sm:text-xl font-black tracking-tight text-slate-900 flex items-center gap-1 sm:gap-1.5 leading-none truncate">
                     iShop <span className="text-gradient-gold">Huy Hoàng</span>
                   </span>
-                  <span className="text-[10px] tracking-wider uppercase text-slate-500 font-semibold flex items-center gap-1.5 mt-1">
+                  <span className="text-[9px] sm:text-[10px] tracking-wider uppercase text-slate-500 font-semibold flex items-center gap-1.5 mt-1 truncate">
                     Apple Flagship &amp; iCare
                   </span>
                 </div>
@@ -329,7 +329,7 @@ export default function Header() {
         {/* TẦNG 2: THANH MENU ĐIỀU HƯỚNG DỊCH VỤ - Sáng sủa, thanh lịch */}
         <div className="hidden lg:block relative z-10 bg-slate-50/95 backdrop-blur-2xl border-b border-slate-200/80 shadow-sm">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center justify-center py-2.5 gap-2 xl:gap-3.5">
+            <nav className="flex items-center justify-start xl:justify-center py-2.5 gap-1.5 xl:gap-3.5 overflow-x-auto no-scrollbar">
               {navLinks.map((link) => {
                 const Icon = link.icon;
                 const isActive = pathname === link.href;

@@ -276,21 +276,21 @@ export default function PhoneVariantStockModal({
     <div className="fixed inset-0 z-[150] flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white text-slate-900 border border-slate-200 rounded-3xl w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header - Bright, clean and high-contrast */}
-        <div className="px-6 py-4 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-white border-b border-slate-200 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-700 shadow-sm shrink-0">
+        <div className="px-4 sm:px-6 py-4 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-700 shadow-sm shrink-0">
               <Sliders className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-black uppercase tracking-wider text-amber-800">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-amber-800">
                   DÀNH CHO SHOP &bull; QUẢN LÝ TỒN KHO BIẾN THỂ
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                   Đồng bộ tức thì
                 </span>
               </div>
-              <h2 className="text-lg sm:text-xl font-black text-slate-900 truncate max-w-md sm:max-w-xl">
+              <h2 className="text-base sm:text-xl font-black text-slate-900 truncate">
                 {phone.name}
               </h2>
             </div>
@@ -298,7 +298,7 @@ export default function PhoneVariantStockModal({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-2xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="p-2 rounded-2xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
             title="Đóng cửa sổ"
           >
             <X className="w-5 h-5" />
@@ -306,10 +306,10 @@ export default function PhoneVariantStockModal({
         </div>
 
         {/* Tab Navigation - Bright and crisp */}
-        <div className="px-6 pt-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto shrink-0">
+        <div className="px-4 sm:px-6 pt-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
           <button
             onClick={() => setActiveTab('capacities')}
-            className={`px-4 py-2.5 rounded-t-2xl font-black text-xs flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-3.5 sm:px-4 py-2.5 rounded-t-2xl font-black text-xs flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'capacities'
                 ? 'bg-white text-amber-800 border-t-2 border-amber-600 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -321,7 +321,7 @@ export default function PhoneVariantStockModal({
 
           <button
             onClick={() => setActiveTab('colors')}
-            className={`px-4 py-2.5 rounded-t-2xl font-black text-xs flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-3.5 sm:px-4 py-2.5 rounded-t-2xl font-black text-xs flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'colors'
                 ? 'bg-white text-amber-800 border-t-2 border-amber-600 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -333,7 +333,7 @@ export default function PhoneVariantStockModal({
 
           <button
             onClick={() => setActiveTab('matrix')}
-            className={`px-4 py-2.5 rounded-t-2xl font-black text-xs flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-3.5 sm:px-4 py-2.5 rounded-t-2xl font-black text-xs flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'matrix'
                 ? 'bg-white text-amber-800 border-t-2 border-amber-600 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -345,7 +345,7 @@ export default function PhoneVariantStockModal({
         </div>
 
         {/* Body Content */}
-        <div className="p-6 overflow-y-auto space-y-5 flex-1 bg-slate-50/60">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1 bg-slate-50/60">
           {/* Info Banner */}
           <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-3 shadow-sm">
             <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
@@ -360,7 +360,7 @@ export default function PhoneVariantStockModal({
           {/* TAB 1: Capacities */}
           {activeTab === 'capacities' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-black text-slate-900 flex items-center gap-2">
                   <span>Danh Sách Dung Lượng Bộ Nhớ</span>
                   <span className="text-xs text-slate-500 font-medium">({capacities.length} phiên bản)</span>
@@ -479,7 +479,7 @@ export default function PhoneVariantStockModal({
           {/* TAB 2: Colors */}
           {activeTab === 'colors' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-black text-slate-900 flex items-center gap-2">
                   <span>Danh Sách Màu Sắc Máy</span>
                   <span className="text-xs text-slate-500 font-medium">({colors.length} màu)</span>
@@ -747,7 +747,7 @@ export default function PhoneVariantStockModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-6 py-4 bg-white border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 sm:px-6 py-4 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onClose}

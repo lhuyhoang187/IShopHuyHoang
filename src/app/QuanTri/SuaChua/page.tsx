@@ -2423,7 +2423,7 @@ export default function AdminRepairsPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-amber-200/60">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-amber-200/60">
                 <button
                   onClick={() => setPrintTicket(selectedTicket)}
                   className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-bold flex items-center gap-1.5 text-xs transition-colors cursor-pointer border border-slate-300 shadow-xs active:scale-95"
@@ -2516,7 +2516,7 @@ export default function AdminRepairsPage() {
               <div className="py-3 text-center space-y-1.5">
                 <img
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(
-                    `https://ishophuyhoang.vn/repair/tracking?code=${printTicket.ticketCode}`
+                    `${typeof window !== 'undefined' ? window.location.origin : 'https://ishophuyhoang.vn'}/SuaChua/TheoDoi?code=${printTicket.ticketCode}`
                   )}`}
                   alt="QR Tra cứu"
                   className="w-28 h-28 mx-auto"
@@ -2709,8 +2709,8 @@ export default function AdminRepairsPage() {
                 </div>
 
                 {/* Device List Table */}
-                <div className="border border-slate-200 rounded-2xl overflow-hidden">
-                  <table className="w-full text-left text-xs">
+                <div className="border border-slate-200 rounded-2xl overflow-x-auto">
+                  <table className="w-full min-w-[460px] text-left text-xs">
                     <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 text-[11px] uppercase">
                       <tr>
                         <th className="p-3">Hãng</th>
@@ -2972,8 +2972,8 @@ export default function AdminRepairsPage() {
                 </div>
 
                 {/* Service List Table with Edit and Delete options */}
-                <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
-                  <table className="w-full text-left text-xs">
+                <div className="border border-slate-200 rounded-2xl overflow-x-auto shadow-xs">
+                  <table className="w-full min-w-[700px] text-left text-xs">
                     <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 text-[11px] uppercase">
                       <tr>
                         <th className="p-3">Tên Dịch Vụ ({filteredConfigServices.length})</th>

@@ -856,7 +856,7 @@ export default function POSPage() {
               </div>
 
               {/* The 4 Action Buttons: Chọn - Xóa - Thêm - Sửa (Chuẩn Mẫu incomSoft) */}
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <button
                   type="button"
                   onClick={() => setIsSelectCustomerOpen(true)}
@@ -909,9 +909,9 @@ export default function POSPage() {
               {/* Detail Fields (Mẫu incomSoft): Thẻ thành viên, Điểm hiện tại, Địa chỉ, Điện thoại */}
               <div className="space-y-2 text-xs pt-1 border-t border-slate-200">
                 {/* Thẻ thành viên */}
-                <div className="grid grid-cols-12 gap-2 items-center">
-                  <span className="col-span-4 text-slate-500 font-semibold text-[11px]">Thẻ thành viên:</span>
-                  <div className="col-span-8">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-2 items-center">
+                  <span className="sm:col-span-4 text-slate-500 font-semibold text-[11px]">Thẻ thành viên:</span>
+                  <div className="sm:col-span-8">
                     <span className={`w-full block px-2.5 py-1 rounded-lg font-bold text-xs font-mono border ${currentTierConfig.badgeClass}`}>
                       {currentTierConfig.tier} (Chiết khấu {currentTierConfig.discountPercent}%)
                     </span>
@@ -919,10 +919,10 @@ export default function POSPage() {
                 </div>
 
                 {/* Điểm hiện tại */}
-                <div className="grid grid-cols-12 gap-2 items-center">
-                  <span className="col-span-4 text-slate-500 font-semibold text-[11px]">Điểm hiện tại:</span>
-                  <div className="col-span-8">
-                    <div className="flex items-center justify-between px-2.5 py-1 bg-amber-50 border border-amber-200 rounded-lg">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-2 items-center">
+                  <span className="sm:col-span-4 text-slate-500 font-semibold text-[11px]">Điểm hiện tại:</span>
+                  <div className="sm:col-span-8">
+                    <div className="flex flex-wrap items-center justify-between gap-1 px-2.5 py-1 bg-amber-50 border border-amber-200 rounded-lg">
                       <span className="text-amber-800 font-black text-xs font-mono">
                         {customerPoints.toLocaleString('vi-VN')} điểm
                       </span>
@@ -936,9 +936,9 @@ export default function POSPage() {
                 </div>
 
                 {/* Địa chỉ */}
-                <div className="grid grid-cols-12 gap-2 items-start">
-                  <span className="col-span-4 text-slate-500 font-semibold text-[11px] pt-1">Địa chỉ:</span>
-                  <div className="col-span-8">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-2 items-start">
+                  <span className="sm:col-span-4 text-slate-500 font-semibold text-[11px] sm:pt-1">Địa chỉ:</span>
+                  <div className="sm:col-span-8">
                     <textarea
                       rows={2}
                       value={customerAddress}
@@ -950,9 +950,9 @@ export default function POSPage() {
                 </div>
 
                 {/* Điện thoại */}
-                <div className="grid grid-cols-12 gap-2 items-center">
-                  <span className="col-span-4 text-slate-500 font-semibold text-[11px]">Điện thoại:</span>
-                  <div className="col-span-8">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-2 items-center">
+                  <span className="sm:col-span-4 text-slate-500 font-semibold text-[11px]">Điện thoại:</span>
+                  <div className="sm:col-span-8">
                     <input autoComplete="off"
                       type="tel"
                       value={customerPhone}
@@ -1068,7 +1068,7 @@ export default function POSPage() {
 
               {/* Chiết khấu / Giảm giá Container */}
               <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <Percent className="w-3.5 h-3.5 text-amber-600" />
                     <span className="font-bold text-slate-900 text-xs">Chiết khấu / Giảm giá:</span>
@@ -1120,7 +1120,7 @@ export default function POSPage() {
                   </div>
                 ) : (
                   <div className="space-y-2 pt-1 border-t border-slate-200 animate-in fade-in">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1 bg-white p-0.5 rounded-lg border border-slate-200">
                         <button
                           type="button"
@@ -1236,14 +1236,14 @@ export default function POSPage() {
               {/* Cash given calculation */}
               {paymentMethod === 'cash' ? (
                 <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-slate-600 font-semibold">Tiền khách đưa:</span>
                     <input autoComplete="off"
                       type="number"
                       value={cashGiven || ''}
                       onChange={(e) => setCashGiven(Number(e.target.value) || 0)}
                       placeholder=""
-                      className="w-40 text-right p-2 bg-white border border-slate-200 rounded-xl text-slate-900 font-mono font-bold text-sm focus:outline-none focus:border-emerald-500"
+                      className="w-full sm:w-40 text-right p-2 bg-white border border-slate-200 rounded-xl text-slate-900 font-mono font-bold text-sm focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                   <div className="flex justify-between font-black text-xs pt-1.5 border-t border-slate-200">
@@ -1281,7 +1281,7 @@ export default function POSPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
           <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-lg w-full shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto text-slate-800">
             {/* Modal Controls */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 no-print">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 no-print">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-800">Khổ in:</span>
                 <button
@@ -2091,7 +2091,7 @@ export default function POSPage() {
       {/* ============================================================== */}
       {isManagerAuthModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 text-slate-800">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-4 text-slate-800">
             {/* Header */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2">

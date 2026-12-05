@@ -1883,8 +1883,8 @@ export default function AdminPromotionsPage() {
               </div>
 
               {/* Capacities Configuration List Table */}
-              <div className="border border-slate-200 rounded-2xl overflow-hidden">
-                <table className="w-full text-left text-xs border-collapse">
+              <div className="border border-slate-200 rounded-2xl overflow-x-auto">
+                <table className="w-full min-w-[640px] text-left text-xs border-collapse">
                   <thead className="bg-slate-100 text-slate-700 uppercase text-[10px] font-bold border-b border-slate-200">
                     <tr>
                       <th className="p-3.5 w-24">Dung Lượng</th>
@@ -1910,7 +1910,7 @@ export default function AdminPromotionsPage() {
                             <div className="space-y-1">
                               <input autoComplete="off"
                                 type="number"
-                                step="50000"
+                                min={0}
                                 value={cap.originalPrice}
                                 onChange={(e) =>
                                   handleDetailCapacityChange(
@@ -1951,7 +1951,7 @@ export default function AdminPromotionsPage() {
                             <div className="space-y-1">
                               <input autoComplete="off"
                                 type="number"
-                                step="50000"
+                                min={0}
                                 value={cap.price}
                                 onChange={(e) =>
                                   handleDetailCapacityChange(idx, 'price', Number(e.target.value))
@@ -2019,10 +2019,10 @@ export default function AdminPromotionsPage() {
       {/* ========================================================================= */}
       {isCampaignModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="p-5 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white flex items-center justify-between">
+          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="p-5 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <Zap className="w-5 h-5 text-amber-200" />
+                <Zap className="w-5 h-5 text-amber-200 shrink-0" />
                 <h3 className="font-black text-base">
                   {editingCampaignId ? 'Chỉnh Sửa Chiến Dịch Khuyến Mãi' : 'Thiết Lập Flash Sale Mới'}
                 </h3>
@@ -2035,7 +2035,7 @@ export default function AdminPromotionsPage() {
               </button>
             </div>
 
-            <form autoComplete="off" onSubmit={handleSaveCampaign} className="p-6 space-y-4 text-xs">
+            <form autoComplete="off" onSubmit={handleSaveCampaign} className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs">
               <div>
                 <label className="font-bold text-slate-700 block mb-1">Tên chương trình:</label>
                 <input autoComplete="off"
@@ -2059,7 +2059,7 @@ export default function AdminPromotionsPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">Loại chiết khấu:</label>
                   <select
@@ -2090,7 +2090,7 @@ export default function AdminPromotionsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">Thời gian bắt đầu:</label>
                   <input autoComplete="off"
@@ -2114,7 +2114,7 @@ export default function AdminPromotionsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">Phạm vi áp dụng:</label>
                   <select
@@ -2166,10 +2166,10 @@ export default function AdminPromotionsPage() {
       {/* ========================================================================= */}
       {isQrModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="p-5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center justify-between">
+          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="p-5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <QrCode className="w-5 h-5" />
+                <QrCode className="w-5 h-5 shrink-0" />
                 <h3 className="font-black text-base">Tạo Mã QR Khuyến Mãi Mới</h3>
               </div>
               <button
@@ -2180,8 +2180,8 @@ export default function AdminPromotionsPage() {
               </button>
             </div>
 
-            <form autoComplete="off" onSubmit={handleSavePromoQR} className="p-6 space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-3">
+            <form autoComplete="off" onSubmit={handleSavePromoQR} className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">Mã Code:</label>
                   <input autoComplete="off"
@@ -2217,7 +2217,7 @@ export default function AdminPromotionsPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">Loại giảm giá:</label>
                   <select
@@ -2242,7 +2242,7 @@ export default function AdminPromotionsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">Hiệu lực từ:</label>
                   <input autoComplete="off"
@@ -2291,7 +2291,7 @@ export default function AdminPromotionsPage() {
       {/* ========================================================================= */}
       {previewQrModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-sm w-full border border-slate-200 shadow-2xl overflow-hidden p-6 text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-3xl max-w-sm w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl p-6 text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex justify-between items-center">
               <span className="font-mono text-xs font-black px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">
                 {previewQrModal.code}

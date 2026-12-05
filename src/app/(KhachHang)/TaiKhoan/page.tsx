@@ -605,8 +605,8 @@ export default function AccountPage() {
           <button
             onClick={() => setActiveTab('profile')}
             className={`px-4 py-2.5 rounded-xl font-bold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'profile'
-                ? 'bg-slate-900 text-white shadow-md'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+              ? 'bg-slate-900 text-white shadow-md'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
               }`}
           >
             <User className="w-4 h-4" />
@@ -616,8 +616,8 @@ export default function AccountPage() {
           <button
             onClick={() => setActiveTab('security')}
             className={`px-4 py-2.5 rounded-xl font-bold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'security'
-                ? 'bg-slate-900 text-white shadow-md'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+              ? 'bg-slate-900 text-white shadow-md'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
               }`}
           >
             <Lock className="w-4 h-4" />
@@ -627,8 +627,8 @@ export default function AccountPage() {
           <button
             onClick={() => setActiveTab('loyalty')}
             className={`px-4 py-2.5 rounded-xl font-bold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'loyalty'
-                ? 'bg-slate-900 text-white shadow-md'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+              ? 'bg-slate-900 text-white shadow-md'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
               }`}
           >
             <Award className="w-4 h-4" />
@@ -638,8 +638,8 @@ export default function AccountPage() {
           <button
             onClick={() => setActiveTab('orders')}
             className={`px-4 py-2.5 rounded-xl font-bold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'orders'
-                ? 'bg-slate-900 text-white shadow-md'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+              ? 'bg-slate-900 text-white shadow-md'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
               }`}
           >
             <ShoppingBag className="w-4 h-4" />
@@ -649,8 +649,8 @@ export default function AccountPage() {
           <button
             onClick={() => setActiveTab('repairs')}
             className={`px-4 py-2.5 rounded-xl font-bold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'repairs'
-                ? 'bg-slate-900 text-white shadow-md'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+              ? 'bg-slate-900 text-white shadow-md'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
               }`}
           >
             <Wrench className="w-4 h-4" />
@@ -660,8 +660,8 @@ export default function AccountPage() {
           <button
             onClick={() => setActiveTab('devices')}
             className={`px-4 py-2.5 rounded-xl font-bold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'devices'
-                ? 'bg-slate-900 text-white shadow-md'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+              ? 'bg-slate-900 text-white shadow-md'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
               }`}
           >
             <Smartphone className="w-4 h-4 text-amber-500" />
@@ -671,8 +671,8 @@ export default function AccountPage() {
           <button
             onClick={() => setActiveTab('emails')}
             className={`px-4 py-2.5 rounded-xl font-bold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'emails'
-                ? 'bg-slate-900 text-white shadow-md'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+              ? 'bg-slate-900 text-white shadow-md'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
               }`}
           >
             <Inbox className="w-4 h-4 text-amber-500" />
@@ -702,7 +702,7 @@ export default function AccountPage() {
             )}
 
             {/* Quick Avatar Row in Form */}
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-amber-300 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
                   {avatar ? (
@@ -760,9 +760,8 @@ export default function AccountPage() {
                     value={phone}
                     onChange={(e) => handleProfilePhoneChange(e.target.value)}
                     placeholder="Số điện thoại (10 số)"
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border text-amber-800 font-mono font-bold focus:outline-none focus:bg-white shadow-inner transition-colors ${
-                      phoneError ? 'border-rose-400 focus:border-rose-500' : 'border-slate-300 focus:border-amber-600'
-                    }`}
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border text-amber-800 font-mono font-bold focus:outline-none focus:bg-white shadow-inner transition-colors ${phoneError ? 'border-rose-400 focus:border-rose-500' : 'border-slate-300 focus:border-amber-600'
+                      }`}
                   />
                   {phoneError && (
                     <p className="text-[11px] font-semibold text-rose-600 flex items-center gap-1 mt-1">
@@ -834,8 +833,8 @@ export default function AccountPage() {
 
         {/* TAB 2: ĐỔI MẬT KHẨU & BẢO MẬT */}
         {activeTab === 'security' && (
-          <div className="lg:col-span-12 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+          <div className="lg:col-span-12 bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2.5">
                 <Lock className="w-5 h-5 text-amber-700" />
                 <h2 className="text-base font-bold text-slate-900">Đổi Mật Khẩu &amp; Cài Đặt Bảo Mật</h2>
@@ -846,8 +845,8 @@ export default function AccountPage() {
             {securityFeedback && (
               <div
                 className={`p-3.5 rounded-2xl text-xs font-semibold flex items-center gap-2 animate-in fade-in ${securityFeedback.type === 'success'
-                    ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
-                    : 'bg-rose-50 border border-rose-200 text-rose-800'
+                  ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+                  : 'bg-rose-50 border border-rose-200 text-rose-800'
                   }`}
               >
                 {securityFeedback.type === 'success' ? (
@@ -1059,9 +1058,9 @@ export default function AccountPage() {
 
             {/* Progress to Next Tier */}
             {nextTier && (
-              <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3">
-                <div className="flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2">
+              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Award className="w-4 h-4 text-amber-700" />
                     <span className="font-bold text-slate-900">Mục Tiêu Thăng Hạng Tiếp Theo:</span>
                     <span className={`px-2 py-0.5 rounded font-bold text-[10px] ${nextTier.badgeClass}`}>
@@ -1093,7 +1092,7 @@ export default function AccountPage() {
               </h3>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs border-collapse">
+                <table className="w-full min-w-[520px] text-left text-xs border-collapse">
                   <thead>
                     <tr className="border-b border-slate-200 text-slate-600 text-[11px] bg-slate-50">
                       <th className="py-2.5 px-3 rounded-l-lg">Hạng Thẻ</th>
@@ -1146,8 +1145,8 @@ export default function AccountPage() {
 
         {/* TAB 4: LỊCH SỬ ĐƠN HÀNG */}
         {activeTab === 'orders' && (
-          <div className="lg:col-span-12 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+          <div className="lg:col-span-12 bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="w-5 h-5 text-amber-700" />
                 <h2 className="text-base font-bold text-slate-900">Lịch Sử Mua Hàng &amp; Hóa Đơn Điện Tử</h2>
@@ -1205,7 +1204,7 @@ export default function AccountPage() {
                     </div>
 
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-2.5 border-t border-slate-200 text-xs gap-2">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         {invoice.pointsEarned ? (
                           <span className="text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">
                             + {invoice.pointsEarned.toLocaleString('vi-VN')} điểm thưởng
@@ -1237,8 +1236,8 @@ export default function AccountPage() {
 
         {/* TAB 5: LỊCH SỬ SỬA CHỮA ICARE */}
         {activeTab === 'repairs' && (
-          <div className="lg:col-span-12 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+          <div className="lg:col-span-12 bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2.5">
                 <Wrench className="w-5 h-5 text-amber-700" />
                 <h2 className="text-base font-bold text-slate-900">Lịch Sử Sửa Chữa &amp; Thay Thế Linh Kiện iCare</h2>
@@ -1432,7 +1431,7 @@ export default function AccountPage() {
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => window.print()}

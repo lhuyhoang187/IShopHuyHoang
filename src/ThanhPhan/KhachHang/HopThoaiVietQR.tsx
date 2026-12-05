@@ -74,7 +74,7 @@ export default function VietQRModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 shadow-2xl overflow-hidden text-center text-slate-800">
+      <div className="relative w-full max-w-md max-h-[92vh] overflow-y-auto bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-2xl text-center text-slate-800">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors"
@@ -104,7 +104,7 @@ export default function VietQRModal({
         </div>
 
         {/* QR Code Container */}
-        <div className="relative mx-auto w-60 h-60 bg-white p-3 rounded-2xl shadow-md border-2 border-amber-400/80 flex items-center justify-center mb-3">
+        <div className="relative mx-auto w-48 h-48 sm:w-60 sm:h-60 bg-white p-3 rounded-2xl shadow-md border-2 border-amber-400/80 flex items-center justify-center mb-3">
           <img
             src={qrUrl}
             alt="VietQR Napas 247"

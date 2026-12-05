@@ -767,7 +767,7 @@ export default function LoginPage({ initialMode = 'login' }: { initialMode?: 'lo
 
           {/* CỘT PHẢI: Carousel Hình ảnh Apple Flagship & Testimonial (lg:col-span-5) */}
           <div
-            className="dark-testimonial-card lg:col-span-5 relative rounded-2xl sm:rounded-[2rem] overflow-hidden min-h-[480px] sm:min-h-[540px] lg:min-h-[640px] flex flex-col justify-between p-6 sm:p-8 select-none group border border-white/20 shadow-2xl"
+            className="dark-testimonial-card lg:col-span-5 relative rounded-2xl sm:rounded-[2rem] overflow-hidden min-h-[360px] sm:min-h-[480px] lg:min-h-[640px] flex flex-col justify-between p-5 sm:p-8 select-none group border border-white/20 shadow-2xl"
             onMouseEnter={() => setIsCarouselHovered(true)}
             onMouseLeave={() => setIsCarouselHovered(false)}
           >
@@ -918,7 +918,7 @@ export default function LoginPage({ initialMode = 'login' }: { initialMode?: 'lo
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               transition={{ type: 'spring', stiffness: 400, damping: 28 }}
-              className="relative z-10 w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-2xl text-center overflow-hidden text-slate-900"
+              className="relative z-10 w-full max-w-md max-h-[90vh] overflow-y-auto bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-2xl text-center text-slate-900"
             >
               {/* Decorative top accent */}
               <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600" />
@@ -990,7 +990,7 @@ export default function LoginPage({ initialMode = 'login' }: { initialMode?: 'lo
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 15 }}
               transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-              className="relative z-10 w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-2xl text-left overflow-hidden text-slate-900"
+              className="relative z-10 w-full max-w-md max-h-[90vh] overflow-y-auto bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-2xl text-left text-slate-900"
             >
               <button
                 type="button"

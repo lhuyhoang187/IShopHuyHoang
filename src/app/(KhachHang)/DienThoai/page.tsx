@@ -200,11 +200,10 @@ export default function PhonesPage() {
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
             <button
               onClick={() => setSelectedBrand('All')}
-              className={`px-3 py-1 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                selectedBrand === 'All'
+              className={`px-3 py-1 rounded-xl text-xs font-bold transition-colors cursor-pointer ${selectedBrand === 'All'
                   ? 'btn-gold text-white font-black shadow-sm'
                   : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
-              }`}
+                }`}
             >
               Tất cả ({phones.length})
             </button>
@@ -212,11 +211,10 @@ export default function PhonesPage() {
               <button
                 key={b}
                 onClick={() => setSelectedBrand(b)}
-                className={`px-3 py-1 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                  selectedBrand === b
+                className={`px-3 py-1 rounded-xl text-xs font-bold transition-colors cursor-pointer ${selectedBrand === b
                     ? 'btn-gold text-white font-black shadow-sm'
                     : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
-                }`}
+                  }`}
               >
                 {b} ({phones.filter((p) => p.brand === b).length})
               </button>
@@ -279,11 +277,10 @@ export default function PhonesPage() {
               {/* Compare button */}
               <button
                 onClick={() => IShopStore.toggleComparison(phone.id)}
-                className={`absolute top-4 right-4 z-10 p-2 rounded-xl text-xs transition-colors flex items-center gap-1 shadow-sm ${
-                  isComparing
+                className={`absolute top-4 right-4 z-10 p-2 rounded-xl text-xs transition-colors flex items-center gap-1 shadow-sm ${isComparing
                     ? 'bg-blue-600 text-white font-bold'
                     : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
-                }`}
+                  }`}
                 title={isComparing ? 'Đang so sánh' : 'Thêm vào so sánh'}
               >
                 <Scale className="w-3.5 h-3.5" />
@@ -425,11 +422,10 @@ export default function PhonesPage() {
                     type="button"
                     disabled={isOutOfStock}
                     onClick={() => handleQuickAddToCart(phone)}
-                    className={`py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-sm ${
-                      isOutOfStock
+                    className={`py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-sm ${isOutOfStock
                         ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
                         : 'bg-slate-900 hover:bg-black text-white hover:scale-[1.02] cursor-pointer'
-                    }`}
+                      }`}
                   >
                     <ShoppingCart className={`w-3.5 h-3.5 ${isOutOfStock ? 'text-slate-400' : 'text-amber-400'}`} />
                     <span>{isOutOfStock ? 'Hết Hàng' : 'Thêm Giỏ'}</span>
@@ -452,11 +448,10 @@ export default function PhonesPage() {
       {/* Toast thông báo đặt hàng & cảnh báo tồn kho */}
       {toastMessage && (
         <div
-          className={`fixed bottom-6 right-6 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border animate-in slide-in-from-bottom duration-200 max-w-md ${
-            toastMessage.type === 'error'
+          className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border animate-in slide-in-from-bottom duration-200 sm:max-w-md ${toastMessage.type === 'error'
               ? 'bg-red-950/95 text-red-100 border-red-500/80 shadow-red-950/50'
               : 'bg-slate-900/95 text-white border-amber-400/40 shadow-slate-950/50'
-          }`}
+            }`}
         >
           {toastMessage.type === 'error' ? (
             <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />

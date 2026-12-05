@@ -27,9 +27,9 @@ export default function CustomerLayout({
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-slate-800 selection:bg-amber-400 selection:text-black">
+    <div className="min-h-screen flex flex-col bg-transparent text-slate-800 selection:bg-amber-400 selection:text-black overflow-x-clip">
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 min-w-0 w-full">{children}</main>
       <Footer />
     </div>
   );

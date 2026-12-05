@@ -308,7 +308,7 @@ export default function CustomerHomePage() {
   const heroDisplayOriginalPrice = heroPhone?.capacities?.[0]?.originalPrice || 36990000;
 
   return (
-    <div className="space-y-28 pb-28 relative">
+    <div className="space-y-16 sm:space-y-24 lg:space-y-28 pb-16 sm:pb-24 lg:pb-28 relative">
       {/* 0. Thanh Chỉ Báo Tiến Trình Cuộn Con Trỏ (Scroll Progress Bar 2026) */}
       <div
         id="scroll-progress-bar"
@@ -401,7 +401,7 @@ export default function CustomerHomePage() {
 
           {/* Main Heading */}
           <FadeInUp delay={250}>
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-center leading-[1.12] text-white drop-shadow-2xl">
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-center leading-[1.12] text-white drop-shadow-2xl">
               Đẳng cấp Apple <br className="hidden sm:inline" />
               cho những{' '}
               <span className="font-serif italic font-normal text-amber-300 inline-block whitespace-nowrap drop-shadow-lg">
@@ -494,16 +494,16 @@ export default function CustomerHomePage() {
         </div>
 
         {/* Bottom Trust Line */}
-        <div className="hero-trust-line relative z-20 w-full px-6 sm:px-12 py-4 flex flex-col sm:flex-row items-center justify-between text-xs sm:text-sm text-gray-300 border-t border-white/10 backdrop-blur-md font-medium">
+        <div className="hero-trust-line relative z-20 w-full px-4 sm:px-12 py-4 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left text-xs sm:text-sm text-gray-300 border-t border-white/10 backdrop-blur-md font-medium gap-2">
           <div className="flex items-center gap-2.5">
             <span>Hệ Thống Phân Phối Apple & Dịch Vụ iCare Chính Hãng 2026</span>
           </div>
 
-          <div className="flex items-center gap-4 mt-2 sm:mt-0 font-mono text-xs sm:text-sm text-gray-300">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1 font-mono text-[11px] sm:text-sm text-gray-300">
             <span>Chi nhánh 1: 168 Đường 3/2, Q.10</span>
-            <span>•</span>
+            <span className="hidden sm:inline">•</span>
             <span>Chi nhánh 2: 45 Lê Văn Việt, TP. Thủ Đức</span>
-            <span>•</span>
+            <span className="hidden sm:inline">•</span>
             <span className="text-amber-400 font-bold">Hotline: 0988.888.999</span>
           </div>
         </div>
@@ -572,7 +572,7 @@ export default function CustomerHomePage() {
               <span>✨ Showroom Số &amp; Trợ Lý Tư Vấn iShop</span>
             </div>
 
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
               Nơi công nghệ gặp gỡ trải nghiệm mua sắm đỉnh cao.
             </h2>
 
@@ -683,25 +683,25 @@ export default function CustomerHomePage() {
               <div className="absolute inset-0 bg-black/20" />
 
               {/* Thẻ Phiếu Kỹ Thuật Số & Tiến Độ Sửa Chữa Live iCare (Thay thế thanh ghi âm) */}
-              <div className="bg-white/95 backdrop-blur-xl border border-amber-200/80 rounded-2xl p-5 shadow-2xl relative z-10 space-y-3.5 text-slate-800">
+              <div className="bg-white/95 backdrop-blur-xl border border-amber-200/80 rounded-2xl p-4 sm:p-5 shadow-2xl relative z-10 space-y-3.5 text-slate-800">
                 {/* Header phiếu: Mã phiếu & Trạng thái Live */}
-                <div className="flex items-center justify-between text-xs pb-2 border-b border-slate-200">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold text-[11px]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs pb-2 border-b border-slate-200">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold text-[10px] sm:text-[11px]">
                       <span>ĐANG THAO TÁC TRỰC TIẾP</span>
                     </span>
                     <span className="font-mono font-extrabold text-slate-700">#iCare-9824</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-amber-700 font-mono font-bold text-xs">
-                    <Clock className="w-3.5 h-3.5 text-amber-600" />
+                    <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                     <span>22:45 / 30:00 Phút</span>
                   </div>
                 </div>
 
                 {/* Thông tin thiết bị & Kỹ thuật viên */}
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
                     <span className="font-extrabold text-slate-900">iPhone 15 Pro Max (Titan Tự Nhiên)</span>
                     <span className="text-[11px] text-slate-500 font-medium">KTV: Chris (Phòng Lab 01)</span>
                   </div>
@@ -712,12 +712,12 @@ export default function CustomerHomePage() {
 
                 {/* 4 Bước Tiến Độ Thực Tế (Visual Progress Tracker) */}
                 <div className="space-y-2 pt-1">
-                  <div className="flex items-center justify-between text-[10px] text-slate-500 font-semibold">
+                  <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-1.5 text-[10px] text-slate-500 font-semibold">
                     <span className="text-emerald-700 font-bold flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600" /> 1. Tiếp nhận
+                      <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" /> 1. Tiếp nhận
                     </span>
                     <span className="text-emerald-700 font-bold flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600" /> 2. Ký linh kiện
+                      <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" /> 2. Ký linh kiện
                     </span>
                     <span className="text-amber-700 font-bold flex items-center gap-1">
                       3. Ép kính vô trùng
@@ -732,7 +732,7 @@ export default function CustomerHomePage() {
                 </div>
 
                 {/* Dòng tóm tắt & Nút tra cứu QR phiếu K80 */}
-                <div className="flex items-center justify-between pt-1 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
                   <div className="flex items-center gap-2 text-slate-600 text-[11px] font-medium">
                     <QrCode className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>In kèm mã QR phiếu nhiệt K80</span>
@@ -764,7 +764,7 @@ export default function CustomerHomePage() {
               <span>✨ Kỹ Thuật iCare &amp; QR Tracking 30 Phút</span>
             </div>
 
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
               Sửa chữa minh bạch, tốc độ và chính xác tuyệt đối.
             </h2>
 
@@ -838,12 +838,16 @@ export default function CustomerHomePage() {
               >
                 <div className="glass-card rounded-3xl p-7 border border-amber-200/80 relative overflow-hidden backdrop-blur-2xl shadow-xl">
                   <div className="relative aspect-square rounded-2xl overflow-hidden mb-6 bg-slate-100 border border-slate-200/80 flex items-center justify-center">
-                    <img
-                      key={activeHeroColor?.imageUrl}
-                      src={activeHeroColor?.imageUrl}
-                      alt={heroDisplayName}
-                      className="w-full h-full object-cover hover:scale-105 transition-all duration-500 animate-in fade-in"
-                    />
+                    {activeHeroColor?.imageUrl ? (
+                      <img
+                        key={activeHeroColor.imageUrl}
+                        src={activeHeroColor.imageUrl}
+                        alt={heroDisplayName}
+                        className="w-full h-full object-cover hover:scale-105 transition-all duration-500 animate-in fade-in"
+                      />
+                    ) : (
+                      <Smartphone className="w-16 h-16 text-slate-300" />
+                    )}
                     <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-black bg-gradient-to-r from-amber-400 to-amber-500 text-white shadow-md">
                       HOT NHẤT 2026
                     </div>
@@ -1031,11 +1035,11 @@ export default function CustomerHomePage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {displayedHomePhones.map((phone, idx) => {
             const isComparing = compareIds.includes(phone.id);
-            const lowestCapacity = phone.capacities[0];
+            const lowestCapacity = phone.capacities?.[0];
             const availableStock = IShopStore.getProductAvailableStock({
               productId: phone.id,
               type: 'phone',
-              color: phone.colors[0]?.name,
+              color: phone.colors?.[0]?.name,
               capacity: lowestCapacity?.size,
             });
             const isOutOfStock = availableStock <= 0;
@@ -1046,15 +1050,19 @@ export default function CustomerHomePage() {
               <div
                 key={phone.id}
                 style={{ transitionDelay: `${(idx % 3) * 150}ms` }}
-                className={`glass-card rounded-3xl p-7 border border-amber-200/80 hover:border-amber-400/80 flex flex-col justify-between transition-all duration-300 group shadow-sm hover:shadow-xl ${flyClass}`}
+                className={`glass-card rounded-3xl p-5 sm:p-7 border border-amber-200/80 hover:border-amber-400/80 flex flex-col justify-between transition-all duration-300 group shadow-sm hover:shadow-xl ${flyClass}`}
               >
                 <div>
                   <div className="relative aspect-square rounded-2xl overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200 border border-slate-200/80 mb-6 p-5 flex items-center justify-center">
-                    <img
-                      src={phone.colors[0]?.imageUrl}
-                      alt={phone.name}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                    />
+                    {phone.colors?.[0]?.imageUrl ? (
+                      <img
+                        src={phone.colors[0].imageUrl}
+                        alt={phone.name}
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <Smartphone className="w-14 h-14 text-slate-300" />
+                    )}
                     <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 shadow-sm">
                       Mới 100% Nguyên Seal
                     </div>
@@ -1193,10 +1201,12 @@ export default function CustomerHomePage() {
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
+                      disabled={isOutOfStock}
                       onClick={() => {
+                        if (isOutOfStock) return;
                         const qty = phoneQuantities[phone.id] || 1;
-                        const cap = phone.capacities[0];
-                        const col = phone.colors[0];
+                        const cap = phone.capacities?.[0];
+                        const col = phone.colors?.[0];
                         const result = IShopStore.addToCart({
                           productId: phone.id,
                           type: 'phone',
@@ -1215,10 +1225,14 @@ export default function CustomerHomePage() {
                         });
                         setTimeout(() => setToastMessage(null), 3000);
                       }}
-                      className="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all hover:scale-[1.02] cursor-pointer"
+                      className={`py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all ${
+                        isOutOfStock
+                          ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                          : 'bg-slate-900 hover:bg-black text-white hover:scale-[1.02] cursor-pointer'
+                      }`}
                     >
-                      <ShoppingCart className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Thêm Giỏ</span>
+                      <ShoppingCart className={`w-3.5 h-3.5 ${isOutOfStock ? 'text-slate-400' : 'text-amber-400'}`} />
+                      <span>{isOutOfStock ? 'Hết Hàng' : 'Thêm Giỏ'}</span>
                     </button>
 
                     <Link
@@ -1288,7 +1302,7 @@ export default function CustomerHomePage() {
               </h2>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-                Mỗi lượt sửa chữa đều được in một phiếu biên nhận nhiệt K80 có kèm **Mã QR Tra Cứu**. Khách hàng chỉ cần quét mã bằng điện thoại là có thể theo dõi từng bước thay màn hình, ép kính, thay pin theo thời gian thực!
+                Mỗi lượt sửa chữa đều được in một phiếu biên nhận nhiệt K80 có kèm <strong className="text-slate-900 font-bold">Mã QR Tra Cứu</strong>. Khách hàng chỉ cần quét mã bằng điện thoại là có thể theo dõi từng bước thay màn hình, ép kính, thay pin theo thời gian thực!
               </p>
 
               <div className="space-y-3 text-sm sm:text-base text-slate-700 font-medium">
@@ -1324,8 +1338,8 @@ export default function CustomerHomePage() {
             </div>
 
             {/* Right Preview Card of Repair Cyber Stepper: Bay từ PHẢI vào */}
-            <div className="lg:col-span-6 bg-white rounded-3xl p-7 border border-amber-200/80 shadow-xl space-y-5 text-slate-800 reveal-fly-right">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200 text-sm">
+            <div className="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-7 border border-amber-200/80 shadow-xl space-y-5 text-slate-800 reveal-fly-right">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 text-sm">
                 <div className="flex items-center gap-2.5">
                   <span className="font-extrabold text-slate-900">Phiếu Tiếp Nhận: SC-2608-001</span>
                 </div>
@@ -1342,10 +1356,10 @@ export default function CustomerHomePage() {
                   { step: '4. Kiểm tra QC xuất xưởng & Đo áp suất', done: false, time: 'Dự kiến 11:00' },
                   { step: '5. Sẵn sàng bàn giao kèm hóa đơn K80', done: false, time: 'Dự kiến 11:30' },
                 ].map((s, idx) => (
-                  <div key={idx} className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-3.5">
+                  <div key={idx} className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
                       <span
-                        className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                        className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                           s.done
                             ? 'bg-emerald-600 text-white shadow-sm'
                             : s.current
@@ -1356,18 +1370,18 @@ export default function CustomerHomePage() {
                         ✓
                       </span>
                       <span
-                        className={
+                        className={`leading-snug ${
                           s.current
                             ? 'text-sky-800 font-bold'
                             : s.done
                             ? 'text-slate-800 font-semibold'
                             : 'text-slate-400'
-                        }
+                        }`}
                       >
                         {s.step}
                       </span>
                     </div>
-                    <span className="text-xs sm:text-sm text-slate-500 font-mono font-medium">{s.time}</span>
+                    <span className="text-[11px] sm:text-sm text-slate-500 font-mono font-medium shrink-0">{s.time}</span>
                   </div>
                 ))}
               </div>
@@ -1391,11 +1405,11 @@ export default function CustomerHomePage() {
           ========================================================================= */}
       <section
         id="faq"
-        className="py-32 px-6 max-w-3xl mx-auto scroll-mt-28"
+        className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 max-w-3xl mx-auto scroll-mt-28"
       >
         <FadeInUp>
           {/* Tiêu đề: Chúng tôi có câu trả lời */}
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-12 text-center tracking-tight text-slate-900">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold mb-8 sm:mb-12 text-center tracking-tight text-slate-900">
             Chúng tôi có câu trả lời
           </h2>
 
@@ -1504,7 +1518,7 @@ export default function CustomerHomePage() {
               <span>✨ Showroom Flagship 2026 • iShop Huy Hoàng</span>
             </div>
 
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 text-white drop-shadow-2xl leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 text-white drop-shadow-2xl leading-[1.15]">
               Sẵn sàng sở hữu thiết bị Apple <br className="hidden sm:inline" />
               <span className="font-serif italic font-normal text-amber-300 inline-block whitespace-nowrap drop-shadow-lg">
                 đẳng cấp?
@@ -1537,7 +1551,7 @@ export default function CustomerHomePage() {
       {/* 7. THANH ĐIỀU KHIỂN NỔI THÔNG MINH KHI CUỘN (Cyber Floating Scroll Cockpit) */}
       {/* 8. Floating Action Bar: Scroll Progress + Jump Links + Back to Top */}
       {showScrollTop && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 p-2 rounded-full bg-white/95 border border-amber-200/80 backdrop-blur-2xl shadow-xl animate-in slide-in-from-bottom-5 duration-300 text-slate-800">
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 p-2 rounded-full bg-white/95 border border-amber-200/80 backdrop-blur-2xl shadow-xl animate-in slide-in-from-bottom-5 duration-300 text-slate-800">
           {/* Scroll percentage badge */}
           <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-mono font-bold">
             <span>{scrollProgress}%</span>
@@ -1580,7 +1594,7 @@ export default function CustomerHomePage() {
       {/* Toast thông báo đặt hàng & cảnh báo tồn kho */}
       {toastMessage && (
         <div
-          className={`fixed bottom-6 right-6 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border animate-in slide-in-from-bottom duration-200 max-w-md ${
+          className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border animate-in slide-in-from-bottom duration-200 sm:max-w-md ${
             toastMessage.type === 'error'
               ? 'bg-red-950/95 text-red-100 border-red-500/80 shadow-red-950/50'
               : 'bg-slate-900/95 text-white border-amber-400/40 shadow-slate-950/50'

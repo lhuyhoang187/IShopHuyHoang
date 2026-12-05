@@ -135,11 +135,15 @@ export function RedeemGiftSection({
 
                 <div>
                   <div className="w-full h-32 rounded-xl bg-slate-50 border border-slate-100 p-2 flex items-center justify-center mb-3">
-                    <img
-                      src={item.imageUrl}
-                      alt={item.name}
-                      className="max-h-full max-w-full object-contain"
-                    />
+                    {item.imageUrl ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    ) : (
+                      <Gift className="w-10 h-10 text-slate-300" />
+                    )}
                   </div>
 
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 font-mono">
@@ -221,12 +225,18 @@ export function RedeemGiftSection({
                 key={gift.id}
                 className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
               >
-                <div className="flex items-center gap-3">
-                  <img
-                    src={gift.accessoryImage}
-                    alt={gift.accessoryName}
-                    className="w-14 h-14 object-contain rounded-xl bg-white p-1 border border-slate-200"
-                  />
+                <div className="flex items-center gap-3 min-w-0">
+                  {gift.accessoryImage ? (
+                    <img
+                      src={gift.accessoryImage}
+                      alt={gift.accessoryName}
+                      className="w-14 h-14 object-contain rounded-xl bg-white p-1 border border-slate-200 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-14 h-14 rounded-xl bg-white p-1 border border-slate-200 shrink-0 flex items-center justify-center">
+                      <Gift className="w-6 h-6 text-amber-500" />
+                    </div>
+                  )}
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded border border-amber-300">
@@ -260,7 +270,7 @@ export function RedeemGiftSection({
       {/* Modal Mã Vạch Nhận Quà */}
       {selectedGiftForBarcode && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl p-6 sm:p-7 max-w-sm w-full space-y-4 text-center shadow-2xl">
+          <div className="bg-white rounded-3xl p-5 sm:p-7 max-w-sm w-full max-h-[90vh] overflow-y-auto space-y-4 text-center shadow-2xl">
             <h4 className="font-black text-slate-900 text-base">PHIẾU NHẬN QUÀ TẶNG</h4>
             <p className="text-xs text-slate-600">{selectedGiftForBarcode.accessoryName}</p>
 
@@ -288,7 +298,7 @@ export function RedeemGiftSection({
       {/* Toast thông báo */}
       {toast && (
         <div
-          className={`fixed bottom-6 right-6 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border animate-in slide-in-from-bottom duration-200 max-w-md ${
+          className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border animate-in slide-in-from-bottom duration-200 sm:max-w-md ${
             toast.type === 'error'
               ? 'bg-red-950 text-red-100 border-red-500'
               : 'bg-emerald-950 text-emerald-100 border-emerald-500'

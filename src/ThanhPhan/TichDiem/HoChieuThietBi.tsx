@@ -41,8 +41,8 @@ export function DevicePassportSection({
             <Smartphone className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-extrabold text-slate-900 text-lg">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-extrabold text-slate-900 text-base sm:text-lg">
                 Hồ Sơ Thiết Bị Thống Nhất (Unified Device Passport)
               </h3>
               <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
@@ -56,8 +56,8 @@ export function DevicePassportSection({
         </div>
 
         <Link
-          href="/repair-progress"
-          className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition"
+          href="/SuaChua/TheoDoi"
+          className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition shrink-0"
         >
           <Search className="w-3.5 h-3.5 text-blue-600" />
           <span>Tra Cứu Mã IMEI Trực Tuyến</span>
@@ -184,7 +184,7 @@ export function DevicePassportSection({
                           </div>
 
                           <Link
-                            href={`/repair-progress?code=${rep.ticketCode}`}
+                            href={`/SuaChua/TheoDoi?code=${encodeURIComponent(rep.ticketCode)}`}
                             className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-[10px] hover:bg-blue-100 transition shrink-0"
                           >
                             Xem Chi Tiết

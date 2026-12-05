@@ -413,7 +413,7 @@ export default function AccessoriesPage() {
       {/* Toast thông báo đặt hàng & cảnh báo tồn kho */}
       {toastMessage && (
         <div
-          className={`fixed bottom-6 right-6 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border animate-in slide-in-from-bottom duration-200 max-w-md ${
+          className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border animate-in slide-in-from-bottom duration-200 sm:max-w-md ${
             toastMessage.type === 'error'
               ? 'bg-red-950/95 text-red-100 border-red-500/80 shadow-red-950/50'
               : 'bg-emerald-800/95 text-white border-emerald-400/40 shadow-emerald-950/50'
