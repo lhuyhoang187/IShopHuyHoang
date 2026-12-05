@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "db:check": "node KichBan/KiemTraDuLieu.js",
+    "db:link-fk": "node KichBan/LienKetKhoaNgoai.js",
     "db:dump": "node KichBan/XuatCauTrucCSDL.js",
     "db:erd": "node KichBan/XuatSoDoER.js"
   },

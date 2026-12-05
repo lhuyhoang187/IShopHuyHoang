@@ -15,6 +15,10 @@ const CASHBOOK_SELECT = `
   SoTien AS amount,
   PhuongThucThanhToan AS paymentMethod,
   MaThamChieu AS referenceCode,
+  SoHoaDon AS invoiceCode,
+  SoDonNhap AS supplierOrderCode,
+  SoPhieuSuaChua AS repairTicketCode,
+  MaNguoiTao AS creatorId,
   MoTa AS description,
   NguoiTao AS creator,
   NgayTao AS createdAt,
@@ -99,11 +103,50 @@ export async function POST(request: NextRequest) {
     const referenceCode = body.referenceCode ? sanitizeString(body.referenceCode, 50) : null;
     const creator = sanitizeString(body.creator || 'Lê Huy Hoàng (Chủ Shop)', 100);
 
+    let linkedInvoiceCode: string | null = null;
+    let linkedSupplierOrderCode: string | null = null;
+    let linkedRepairTicketCode: string | null = null;
+    if (referenceCode) {
+      const inv = await db.queryOne('SELECT SoHoaDon FROM HoaDon WHERE SoHoaDon = ? LIMIT 1', [referenceCode]);
+      if (inv) linkedInvoiceCode = inv.SoHoaDon;
+      const ord = await db.queryOne('SELECT SoDonNhap FROM DonNhapHang WHERE SoDonNhap = ? LIMIT 1', [referenceCode]);
+      if (ord) linkedSupplierOrderCode = ord.SoDonNhap;
+      const rep = await db.queryOne('SELECT SoPhieuSuaChua FROM PhieuSuaChua WHERE SoPhieuSuaChua = ? LIMIT 1', [referenceCode]);
+      if (rep) linkedRepairTicketCode = rep.SoPhieuSuaChua;
+    }
+
+    let creatorUserId: string | null = body.creatorId ? sanitizeString(body.creatorId, 191) : null;
+    if (creatorUserId) {
+      const foundUser = await db.queryOne('SELECT MaNguoiDung FROM NguoiDung WHERE MaNguoiDung = ? LIMIT 1', [creatorUserId]);
+      if (!foundUser) creatorUserId = null;
+    }
+    if (!creatorUserId) {
+      const byNameOrAdmin =
+        (await db.queryOne('SELECT MaNguoiDung FROM NguoiDung WHERE HoTen = ? LIMIT 1', [creator])) ||
+        (await db.queryOne("SELECT MaNguoiDung FROM NguoiDung WHERE VaiTro = 'admin' ORDER BY NgayTao ASC LIMIT 1"));
+      creatorUserId = byNameOrAdmin?.MaNguoiDung || null;
+    }
+
     await db.execute(
       `INSERT INTO SoQuy
-       (MaPhieu, MaCodePhieu, NgayGiaoDich, LoaiPhieu, HangMuc, SoTien, PhuongThucThanhToan, MaThamChieu, MoTa, NguoiTao, NgayTao, NgayCapNhat)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
-      [id, code, dateStr, type, category, amount, paymentMethod, referenceCode, description, creator]
+       (MaPhieu, MaCodePhieu, NgayGiaoDich, LoaiPhieu, HangMuc, SoTien, PhuongThucThanhToan, MaThamChieu, SoHoaDon, SoDonNhap, SoPhieuSuaChua, MoTa, NguoiTao, MaNguoiTao, NgayTao, NgayCapNhat)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
+      [
+        id,
+        code,
+        dateStr,
+        type,
+        category,
+        amount,
+        paymentMethod,
+        referenceCode,
+        linkedInvoiceCode,
+        linkedSupplierOrderCode,
+        linkedRepairTicketCode,
+        description,
+        creator,
+        creatorUserId,
+      ]
     );
 
     const newEntry = await db.queryOne(`SELECT ${CASHBOOK_SELECT} FROM SoQuy WHERE MaPhieu = ?`, [id]);

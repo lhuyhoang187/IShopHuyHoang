@@ -86,6 +86,16 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const { type, data } = body;
+    const adminRow = await db.queryOne(
+      "SELECT MaNguoiDung FROM NguoiDung WHERE VaiTro = 'admin' ORDER BY NgayTao ASC LIMIT 1"
+    );
+    const creatorUserId =
+      (body.creatorId
+        ? (await db.queryOne('SELECT MaNguoiDung FROM NguoiDung WHERE MaNguoiDung = ? LIMIT 1', [String(body.creatorId)]))
+            ?.MaNguoiDung
+        : null) ||
+      adminRow?.MaNguoiDung ||
+      null;
 
     if (type === 'campaign') {
       const {
@@ -121,7 +131,7 @@ export async function POST(request: NextRequest) {
         await db.execute(
           `UPDATE KhuyenMai SET
              LoaiKhuyenMai = 'campaign', TieuDe = ?, MoTa = ?, NhanHienThi = ?, LoaiGiamGia = ?, GiaTriGiam = ?,
-             NgayBatDau = ?, NgayKetThuc = ?, DangHoatDong = ?, DanhMucApDung = ?, KieuBanner = ?, NgayCapNhat = NOW()
+             NgayBatDau = ?, NgayKetThuc = ?, DangHoatDong = ?, DanhMucApDung = ?, KieuBanner = ?, MaNguoiTao = ?, NgayCapNhat = NOW()
            WHERE MaKhuyenMai = ?`,
           [
             sanitizeString(title, 191),
@@ -134,14 +144,15 @@ export async function POST(request: NextRequest) {
             boolActive,
             targetCategory || 'all',
             bannerGradient || null,
+            creatorUserId,
             campId,
           ]
         );
       } else {
         await db.execute(
           `INSERT INTO KhuyenMai
-           (MaKhuyenMai, LoaiKhuyenMai, MaGiamGia, TieuDe, MoTa, NhanHienThi, LoaiGiamGia, GiaTriGiam, DonToiThieu, NgayBatDau, NgayKetThuc, DangHoatDong, DanhMucApDung, KieuBanner, DuLieuQR, NgayTao, NgayCapNhat)
-           VALUES (?, 'campaign', NULL, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, NULL, NOW(), NOW())`,
+           (MaKhuyenMai, LoaiKhuyenMai, MaGiamGia, TieuDe, MoTa, NhanHienThi, LoaiGiamGia, GiaTriGiam, DonToiThieu, NgayBatDau, NgayKetThuc, DangHoatDong, DanhMucApDung, KieuBanner, DuLieuQR, MaNguoiTao, NgayTao, NgayCapNhat)
+           VALUES (?, 'campaign', NULL, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, NULL, ?, NOW(), NOW())`,
           [
             campId,
             sanitizeString(title, 191),
@@ -154,6 +165,7 @@ export async function POST(request: NextRequest) {
             boolActive,
             targetCategory || 'all',
             bannerGradient || null,
+            creatorUserId,
           ]
         );
       }
@@ -204,7 +216,7 @@ export async function POST(request: NextRequest) {
         await db.execute(
           `UPDATE KhuyenMai SET
              LoaiKhuyenMai = 'qrcode', TieuDe = ?, MoTa = ?, LoaiGiamGia = ?, GiaTriGiam = ?, DonToiThieu = ?,
-             NgayBatDau = ?, NgayKetThuc = ?, DangHoatDong = ?, DuLieuQR = ?, KieuBanner = ?, NgayCapNhat = NOW()
+             NgayBatDau = ?, NgayKetThuc = ?, DangHoatDong = ?, DuLieuQR = ?, KieuBanner = ?, MaNguoiTao = ?, NgayCapNhat = NOW()
            WHERE MaKhuyenMai = ?`,
           [
             sanitizeString(title, 191),
@@ -217,14 +229,15 @@ export async function POST(request: NextRequest) {
             boolActive,
             qrPayload || `https://ishop.vn/promo/${cleanCode}`,
             bannerColor || null,
+            creatorUserId,
             qrId,
           ]
         );
       } else {
         await db.execute(
           `INSERT INTO KhuyenMai
-           (MaKhuyenMai, LoaiKhuyenMai, MaGiamGia, TieuDe, MoTa, NhanHienThi, LoaiGiamGia, GiaTriGiam, DonToiThieu, NgayBatDau, NgayKetThuc, DangHoatDong, DanhMucApDung, KieuBanner, DuLieuQR, NgayTao, NgayCapNhat)
-           VALUES (?, 'qrcode', ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, 'all', ?, ?, NOW(), NOW())`,
+           (MaKhuyenMai, LoaiKhuyenMai, MaGiamGia, TieuDe, MoTa, NhanHienThi, LoaiGiamGia, GiaTriGiam, DonToiThieu, NgayBatDau, NgayKetThuc, DangHoatDong, DanhMucApDung, KieuBanner, DuLieuQR, MaNguoiTao, NgayTao, NgayCapNhat)
+           VALUES (?, 'qrcode', ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, 'all', ?, ?, ?, NOW(), NOW())`,
           [
             qrId,
             cleanCode,
@@ -238,6 +251,7 @@ export async function POST(request: NextRequest) {
             boolActive,
             bannerColor || null,
             qrPayload || `https://ishop.vn/promo/${cleanCode}`,
+            creatorUserId,
           ]
         );
       }

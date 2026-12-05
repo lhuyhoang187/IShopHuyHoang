@@ -431,6 +431,25 @@ export async function POST(request: NextRequest) {
       const activeColorIds: string[] = [];
       for (let idx = 0; idx < normalizedColors.length; idx++) {
         const col = normalizedColors[idx];
+        let catalogColorId: string | null = null;
+        try {
+          const [catRows]: any = await conn.query(
+            'SELECT MaMauDanhMuc AS id FROM DanhMucMauSac WHERE LOWER(TenMau) = LOWER(?) LIMIT 1',
+            [col.name]
+          );
+          if (catRows[0]?.id) {
+            catalogColorId = catRows[0].id;
+          } else {
+            catalogColorId = 'col-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 6);
+            const [maxOrd]: any = await conn.query('SELECT COALESCE(MAX(ThuTuHienThi), 0) AS mx FROM DanhMucMauSac');
+            await conn.execute(
+              `INSERT INTO DanhMucMauSac (MaMauDanhMuc, TenMau, MaMauHex, ThuTuHienThi, NgayTao, NgayCapNhat)
+               VALUES (?, ?, ?, ?, NOW(), NOW())`,
+              [catalogColorId, col.name, col.hex || '#222222', Number(maxOrd[0]?.mx || 0) + 1]
+            );
+          }
+        } catch {}
+
         const [exCols]: any = await conn.query(
           'SELECT MaMauSac AS id, HinhAnh AS imageUrl FROM MauSacDienThoai WHERE MaDienThoai = ? AND LOWER(TenMau) = LOWER(?) LIMIT 1',
           [targetId, col.name]
@@ -439,15 +458,15 @@ export async function POST(request: NextRequest) {
         if (colorId) {
           const finalImg = col.imageUrl !== '' ? col.imageUrl : (exCols[0]?.imageUrl || '');
           await conn.execute(
-            `UPDATE MauSacDienThoai SET TenMau = ?, MaMauHex = ?, HinhAnh = ?, ThuTuHienThi = ?, NgayCapNhat = NOW() WHERE MaMauSac = ?`,
-            [col.name, col.hex, finalImg, idx, colorId]
+            `UPDATE MauSacDienThoai SET MaMauDanhMuc = COALESCE(?, MaMauDanhMuc), TenMau = ?, MaMauHex = ?, HinhAnh = ?, ThuTuHienThi = ?, NgayCapNhat = NOW() WHERE MaMauSac = ?`,
+            [catalogColorId, col.name, col.hex, finalImg, idx, colorId]
           );
         } else {
           colorId = 'pc_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
           await conn.execute(
-            `INSERT INTO MauSacDienThoai (MaMauSac, MaDienThoai, TenMau, MaMauHex, HinhAnh, ThuTuHienThi, NgayTao, NgayCapNhat)
-             VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())`,
-            [colorId, targetId, col.name, col.hex, col.imageUrl || '', idx]
+            `INSERT INTO MauSacDienThoai (MaMauSac, MaDienThoai, MaMauDanhMuc, TenMau, MaMauHex, HinhAnh, ThuTuHienThi, NgayTao, NgayCapNhat)
+             VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
+            [colorId, targetId, catalogColorId, col.name, col.hex, col.imageUrl || '', idx]
           );
         }
         activeColorIds.push(colorId);

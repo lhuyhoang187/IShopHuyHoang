@@ -647,18 +647,28 @@ export async function PUT(request: NextRequest) {
       if (!existingReceipt) {
         const cntRow = await db.queryOne('SELECT COUNT(*) AS cnt FROM SoQuy');
         const cashCode = `PT-SC-${String(Number(cntRow?.cnt || 0) + 1).padStart(3, '0')}`;
+        const actorLabel = actor ? sanitizeString(actor, 100) : 'Kỹ thuật viên';
+        const creatorRow =
+          (updated.technicianId
+            ? await db.queryOne('SELECT MaNguoiDung FROM NguoiDung WHERE MaNguoiDung = ? LIMIT 1', [updated.technicianId])
+            : null) ||
+          (await db.queryOne('SELECT MaNguoiDung FROM NguoiDung WHERE HoTen = ? LIMIT 1', [actorLabel])) ||
+          (await db.queryOne("SELECT MaNguoiDung FROM NguoiDung WHERE VaiTro = 'admin' ORDER BY NgayTao ASC LIMIT 1"));
+
         await db.execute(
           `INSERT INTO SoQuy
-           (MaPhieu, MaCodePhieu, NgayGiaoDich, LoaiPhieu, HangMuc, SoTien, PhuongThucThanhToan, MaThamChieu, MoTa, NguoiTao, NgayTao, NgayCapNhat)
-           VALUES (?, ?, ?, 'receipt', 'repair_service', ?, 'cash', ?, ?, ?, NOW(), NOW())`,
+           (MaPhieu, MaCodePhieu, NgayGiaoDich, LoaiPhieu, HangMuc, SoTien, PhuongThucThanhToan, MaThamChieu, SoPhieuSuaChua, MoTa, NguoiTao, MaNguoiTao, NgayTao, NgayCapNhat)
+           VALUES (?, ?, ?, 'receipt', 'repair_service', ?, 'cash', ?, ?, ?, ?, ?, NOW(), NOW())`,
           [
             'cb-' + Date.now(),
             cashCode,
             now.split(' ')[0],
             Number(updated.totalAmount),
             ticket.ticketCode,
+            ticket.ticketCode,
             `Thu tiền sửa chữa máy ${updated.deviceModel} (${ticket.ticketCode})`,
-            actor ? sanitizeString(actor, 100) : 'Kỹ thuật viên',
+            actorLabel,
+            creatorRow?.MaNguoiDung || null,
           ]
         );
       }

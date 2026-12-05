@@ -185,31 +185,51 @@ export async function POST(request: NextRequest) {
         'SELECT MaMauSac AS id, HinhAnh AS imageUrl FROM MauSacDienThoai WHERE MaDienThoai = ? AND LOWER(TenMau) = LOWER(?) LIMIT 1',
         [resolvedPhoneId, cleanColorName]
       );
+      let resolvedHex = typeof colorHex === 'string' && colorHex.trim() ? sanitizeString(colorHex.trim(), 30) : '#222222';
+      let catalogColorId: string | null = null;
+      try {
+        const [catRows]: any = await conn.query(
+          'SELECT MaMauDanhMuc AS id, MaMauHex AS hex FROM DanhMucMauSac WHERE LOWER(TenMau) = LOWER(?) LIMIT 1',
+          [cleanColorName]
+        );
+        if (catRows[0]?.id) {
+          catalogColorId = catRows[0].id;
+          if (catRows[0].hex) resolvedHex = catRows[0].hex;
+        } else {
+          catalogColorId = 'col-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 6);
+          const [maxOrd]: any = await conn.query('SELECT COALESCE(MAX(ThuTuHienThi), 0) AS mx FROM DanhMucMauSac');
+          await conn.execute(
+            `INSERT INTO DanhMucMauSac (MaMauDanhMuc, TenMau, MaMauHex, ThuTuHienThi, NgayTao, NgayCapNhat)
+             VALUES (?, ?, ?, ?, NOW(), NOW())`,
+            [catalogColorId, cleanColorName, resolvedHex, Number(maxOrd[0]?.mx || 0) + 1]
+          );
+        }
+      } catch {}
+
       let variantColorId = exColRows[0]?.id;
       if (!variantColorId) {
-        let resolvedHex = typeof colorHex === 'string' && colorHex.trim() ? sanitizeString(colorHex.trim(), 30) : '#222222';
-        try {
-          const [catRows]: any = await conn.query(
-            'SELECT MaMauHex AS hex FROM DanhMucMauSac WHERE LOWER(TenMau) = LOWER(?) LIMIT 1',
-            [cleanColorName]
-          );
-          if (catRows[0]?.hex) resolvedHex = catRows[0].hex;
-        } catch {}
         const [cntCols]: any = await conn.query(
           'SELECT COUNT(*) AS cnt FROM MauSacDienThoai WHERE MaDienThoai = ?',
           [resolvedPhoneId]
         );
         variantColorId = 'pc_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
         await conn.execute(
-          `INSERT INTO MauSacDienThoai (MaMauSac, MaDienThoai, TenMau, MaMauHex, HinhAnh, ThuTuHienThi, NgayTao, NgayCapNhat)
-           VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())`,
-          [variantColorId, resolvedPhoneId, cleanColorName, resolvedHex, uploadedImageUrl, Number(cntCols[0]?.cnt || 0)]
+          `INSERT INTO MauSacDienThoai (MaMauSac, MaDienThoai, MaMauDanhMuc, TenMau, MaMauHex, HinhAnh, ThuTuHienThi, NgayTao, NgayCapNhat)
+           VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
+          [variantColorId, resolvedPhoneId, catalogColorId, cleanColorName, resolvedHex, uploadedImageUrl, Number(cntCols[0]?.cnt || 0)]
         );
-      } else if (uploadedImageUrl) {
-        await conn.execute(
-          `UPDATE MauSacDienThoai SET HinhAnh = ?, NgayCapNhat = NOW() WHERE MaMauSac = ?`,
-          [uploadedImageUrl, variantColorId]
-        );
+      } else {
+        if (uploadedImageUrl) {
+          await conn.execute(
+            `UPDATE MauSacDienThoai SET MaMauDanhMuc = COALESCE(?, MaMauDanhMuc), HinhAnh = ?, NgayCapNhat = NOW() WHERE MaMauSac = ?`,
+            [catalogColorId, uploadedImageUrl, variantColorId]
+          );
+        } else if (catalogColorId) {
+          await conn.execute(
+            `UPDATE MauSacDienThoai SET MaMauDanhMuc = COALESCE(MaMauDanhMuc, ?) WHERE MaMauSac = ?`,
+            [catalogColorId, variantColorId]
+          );
+        }
       }
 
       const [exVarRows]: any = await conn.query(
@@ -313,18 +333,24 @@ export async function POST(request: NextRequest) {
         const cashCount = cashCountRow[0]?.cnt || 0;
         const cashCode = `PC-2608-${String(cashCount + 1).padStart(3, '0')}`;
         const cashId = 'cb-' + Date.now();
+        const [admRows]: any = await conn.query(
+          "SELECT MaNguoiDung FROM NguoiDung WHERE VaiTro = 'admin' ORDER BY NgayTao ASC LIMIT 1"
+        );
+        const adminUserId = admRows[0]?.MaNguoiDung || null;
 
         await conn.execute(
           `INSERT INTO SoQuy
-           (MaPhieu, MaCodePhieu, NgayGiaoDich, LoaiPhieu, HangMuc, SoTien, PhuongThucThanhToan, MaThamChieu, MoTa, NguoiTao, NgayTao, NgayCapNhat)
-           VALUES (?, ?, ?, 'payment', 'supplier_restock', ?, 'transfer', ?, ?, 'Lê Huy Hoàng (Chủ Shop)', NOW(), NOW())`,
+           (MaPhieu, MaCodePhieu, NgayGiaoDich, LoaiPhieu, HangMuc, SoTien, PhuongThucThanhToan, MaThamChieu, SoDonNhap, MoTa, NguoiTao, MaNguoiTao, NgayTao, NgayCapNhat)
+           VALUES (?, ?, ?, 'payment', 'supplier_restock', ?, 'transfer', ?, ?, ?, 'Lê Huy Hoàng (Chủ Shop)', ?, NOW(), NOW())`,
           [
             cashId,
             cashCode,
             dateStr,
             paid,
             orderCode,
+            orderCode,
             `Thanh toán tiền nhập lô ${uniqueImeis.length} máy đơn hàng ${orderCode} cho ${supplierName}`,
+            adminUserId,
           ]
         );
 

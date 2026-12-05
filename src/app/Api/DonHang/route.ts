@@ -14,6 +14,7 @@ const INVOICE_SELECT = `
   i.MaHoaDon AS id,
   i.SoHoaDon AS invoiceCode,
   i.MaKhachHang AS customerId,
+  i.MaKhuyenMai AS promotionId,
   i.TamTinh AS subtotal,
   i.GiamGia AS discount,
   i.TongTien AS totalAmount,
@@ -354,18 +355,29 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // 3. Insert Invoice into HoaDon with full pre-order & large-order fields
+      // 3. Resolve optional promotion FK & Insert Invoice into HoaDon
+      let resolvedPromoId: string | null = null;
+      const rawPromoRef = body.promotionId || body.promoCode;
+      if (rawPromoRef) {
+        const [promoRows]: any = await conn.query(
+          'SELECT MaKhuyenMai FROM KhuyenMai WHERE MaKhuyenMai = ? OR MaGiamGia = ? LIMIT 1',
+          [String(rawPromoRef).trim(), String(rawPromoRef).trim()]
+        );
+        if (promoRows[0]?.MaKhuyenMai) resolvedPromoId = promoRows[0].MaKhuyenMai;
+      }
+
       await conn.execute(
         `INSERT INTO HoaDon
-         (MaHoaDon, SoHoaDon, MaKhachHang, TamTinh, GiamGia, TongTien, PhuongThucThanhToan,
+         (MaHoaDon, SoHoaDon, MaKhachHang, MaKhuyenMai, TamTinh, GiamGia, TongTien, PhuongThucThanhToan,
           TienKhachDua, TienThua, TenThuNgan, DiemTichDuoc, GhiChuBaoHanh,
           LaDonLon, LaDonDatTruoc, TienCoc, PhanTramCoc, TienConLai, NgayGiaoDuKien, TrangThai,
           NgayTao, NgayCapNhat)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
         [
           invId,
           invoiceCode,
           customerId,
+          resolvedPromoId,
           subtotal,
           discount,
           totalAmount,
@@ -551,10 +563,25 @@ export async function POST(request: NextRequest) {
         const cashCount = Number(cashCountRow[0]?.cnt || 0);
         const cashbookEntryCode = `PT-2608-${String(cashCount + 1).padStart(3, '0')}`;
         const hasPhone = body.items.some((it: any) => (it.type || (it.imei ? 'phone' : 'accessory')) === 'phone');
+        const cashierLabel = sanitizeString(body.cashierName || 'Thu ngân Website', 100);
+        let cashierUserId: string | null = null;
+        if (body.cashierId) {
+          const [uRows]: any = await conn.query('SELECT MaNguoiDung FROM NguoiDung WHERE MaNguoiDung = ? LIMIT 1', [
+            String(body.cashierId),
+          ]);
+          cashierUserId = uRows[0]?.MaNguoiDung || null;
+        }
+        if (!cashierUserId && body.cashierName) {
+          const [uByName]: any = await conn.query('SELECT MaNguoiDung FROM NguoiDung WHERE HoTen = ? LIMIT 1', [
+            cashierLabel,
+          ]);
+          cashierUserId = uByName[0]?.MaNguoiDung || null;
+        }
+
         await conn.execute(
           `INSERT INTO SoQuy
-           (MaPhieu, MaCodePhieu, NgayGiaoDich, LoaiPhieu, HangMuc, SoTien, PhuongThucThanhToan, MaThamChieu, MoTa, NguoiTao, NgayTao, NgayCapNhat)
-           VALUES (?, ?, ?, 'receipt', ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
+           (MaPhieu, MaCodePhieu, NgayGiaoDich, LoaiPhieu, HangMuc, SoTien, PhuongThucThanhToan, MaThamChieu, SoHoaDon, MoTa, NguoiTao, MaNguoiTao, NgayTao, NgayCapNhat)
+           VALUES (?, ?, ?, 'receipt', ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())`,
           [
             'cb-' + Date.now(),
             cashbookEntryCode,
@@ -563,10 +590,12 @@ export async function POST(request: NextRequest) {
             cashReceivedNow,
             paymentMethod === 'cash' ? 'cash' : 'transfer',
             invoiceCode,
+            invoiceCode,
             isPreOrder
               ? `Thu tiền cọc đơn đặt trước ${invoiceCode} (${depositPercent}%) - Khách ${customerName} (${customerPhone})`
               : `Thu tiền đơn hàng ${invoiceCode} - Khách ${customerName} (${customerPhone})`,
-            sanitizeString(body.cashierName || 'Thu ngân Website', 100),
+            cashierLabel,
+            cashierUserId,
           ]
         );
       }

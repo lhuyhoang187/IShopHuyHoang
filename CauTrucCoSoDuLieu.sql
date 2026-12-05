@@ -1,6 +1,6 @@
 -- iShop Huy Hoàng - MySQL Database Schema & DDL
 -- Cơ sở dữ liệu chuẩn hóa Dạng chuẩn 3 (3NF) cho WampServer
--- Ngày xuất: 2026-11-24T07:16:41.912Z
+-- Ngày xuất: 2026-12-05T13:01:54.022Z
 
 CREATE DATABASE IF NOT EXISTS `ishop_huyhoang` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `ishop_huyhoang`;
@@ -40,7 +40,10 @@ CREATE TABLE `cauhinhcuahang` (
   `DuyetGiamGiaBanHang` tinyint(1) NOT NULL DEFAULT '1',
   `ChanTrangHoaDon` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `ChinhSachDoiTra` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  PRIMARY KEY (`MaCauHinh`)
+  `MaNguoiCapNhat` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`MaCauHinh`),
+  KEY `IDX_FK_CauHinhCuaHang_NguoiDung` (`MaNguoiCapNhat`),
+  CONSTRAINT `FK_CauHinhCuaHang_NguoiDung` FOREIGN KEY (`MaNguoiCapNhat`) REFERENCES `nguoidung` (`MaNguoiDung`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Table structure for table `chitietdonnhaphang`
@@ -196,6 +199,7 @@ CREATE TABLE `hoadon` (
   `MaHoaDon` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
   `SoHoaDon` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
   `MaKhachHang` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `MaKhuyenMai` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `TamTinh` double NOT NULL,
   `GiamGia` double NOT NULL DEFAULT '0',
   `TongTien` double NOT NULL,
@@ -223,7 +227,9 @@ CREATE TABLE `hoadon` (
   KEY `Invoice_createdAt_idx` (`NgayTao`),
   KEY `Invoice_status_idx` (`TrangThai`),
   KEY `Invoice_customerId_idx` (`MaKhachHang`),
-  CONSTRAINT `FK_HoaDon_KhachHang` FOREIGN KEY (`MaKhachHang`) REFERENCES `khachhang` (`MaKhachHang`) ON DELETE RESTRICT ON UPDATE CASCADE
+  KEY `IDX_FK_HoaDon_KhuyenMai` (`MaKhuyenMai`),
+  CONSTRAINT `FK_HoaDon_KhachHang` FOREIGN KEY (`MaKhachHang`) REFERENCES `khachhang` (`MaKhachHang`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `FK_HoaDon_KhuyenMai` FOREIGN KEY (`MaKhuyenMai`) REFERENCES `khuyenmai` (`MaKhuyenMai`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Table structure for table `khachhang`
@@ -304,11 +310,14 @@ CREATE TABLE `khuyenmai` (
   `DanhMucApDung` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'all',
   `KieuBanner` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `DuLieuQR` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `MaNguoiTao` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `NgayTao` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `NgayCapNhat` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`MaKhuyenMai`),
   UNIQUE KEY `Promotion_code_key` (`MaGiamGia`),
-  KEY `Promotion_type_active_idx` (`LoaiKhuyenMai`,`DangHoatDong`)
+  KEY `Promotion_type_active_idx` (`LoaiKhuyenMai`,`DangHoatDong`),
+  KEY `IDX_FK_KhuyenMai_NguoiDung` (`MaNguoiTao`),
+  CONSTRAINT `FK_KhuyenMai_NguoiDung` FOREIGN KEY (`MaNguoiTao`) REFERENCES `nguoidung` (`MaNguoiDung`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Table structure for table `lichhensuachua`
@@ -400,6 +409,7 @@ DROP TABLE IF EXISTS `mausacdienthoai`;
 CREATE TABLE `mausacdienthoai` (
   `MaMauSac` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `MaDienThoai` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `MaMauDanhMuc` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `TenMau` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `MaMauHex` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#2B2B2B',
   `HinhAnh` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -409,6 +419,8 @@ CREATE TABLE `mausacdienthoai` (
   PRIMARY KEY (`MaMauSac`),
   UNIQUE KEY `PhoneColor_phoneId_name_key` (`MaDienThoai`,`TenMau`),
   KEY `PhoneColor_phoneId_idx` (`MaDienThoai`),
+  KEY `IDX_FK_MauSacDienThoai_DanhMucMauSac` (`MaMauDanhMuc`),
+  CONSTRAINT `FK_MauSacDienThoai_DanhMucMauSac` FOREIGN KEY (`MaMauDanhMuc`) REFERENCES `danhmucmausac` (`MaMauDanhMuc`) ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT `FK_MauSacDienThoai_SanPhamDienThoai` FOREIGN KEY (`MaDienThoai`) REFERENCES `sanphamdienthoai` (`MaDienThoai`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -465,10 +477,13 @@ CREATE TABLE `phanquyenvaitro` (
   `QuyenQuanTri` tinyint(1) NOT NULL DEFAULT '1',
   `QuyenKyThuat` tinyint(1) NOT NULL DEFAULT '0',
   `QuyenThuNgan` tinyint(1) NOT NULL DEFAULT '0',
+  `MaNguoiCapNhat` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `NgayTao` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `NgayCapNhat` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`MaQuyen`),
-  KEY `RolePermission_category_idx` (`NhomChucNang`)
+  KEY `RolePermission_category_idx` (`NhomChucNang`),
+  KEY `IDX_FK_PhanQuyenVaiTro_NguoiDung` (`MaNguoiCapNhat`),
+  CONSTRAINT `FK_PhanQuyenVaiTro_NguoiDung` FOREIGN KEY (`MaNguoiCapNhat`) REFERENCES `nguoidung` (`MaNguoiDung`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Table structure for table `phieusuachua`
@@ -588,8 +603,12 @@ CREATE TABLE `soquy` (
   `SoTien` double NOT NULL,
   `PhuongThucThanhToan` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
   `MaThamChieu` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `SoHoaDon` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `SoDonNhap` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `SoPhieuSuaChua` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `MoTa` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `NguoiTao` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `MaNguoiTao` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `NgayTao` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `NgayCapNhat` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`MaPhieu`),
@@ -598,7 +617,15 @@ CREATE TABLE `soquy` (
   KEY `CashbookEntry_type_idx` (`LoaiPhieu`),
   KEY `CashbookEntry_category_idx` (`HangMuc`),
   KEY `CashbookEntry_referenceCode_idx` (`MaThamChieu`),
-  KEY `CashbookEntry_createdAt_idx` (`NgayTao`)
+  KEY `CashbookEntry_createdAt_idx` (`NgayTao`),
+  KEY `IDX_FK_SoQuy_HoaDon` (`SoHoaDon`),
+  KEY `IDX_FK_SoQuy_DonNhapHang` (`SoDonNhap`),
+  KEY `IDX_FK_SoQuy_PhieuSuaChua` (`SoPhieuSuaChua`),
+  KEY `IDX_FK_SoQuy_NguoiDung` (`MaNguoiTao`),
+  CONSTRAINT `FK_SoQuy_DonNhapHang` FOREIGN KEY (`SoDonNhap`) REFERENCES `donnhaphang` (`SoDonNhap`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `FK_SoQuy_HoaDon` FOREIGN KEY (`SoHoaDon`) REFERENCES `hoadon` (`SoHoaDon`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `FK_SoQuy_NguoiDung` FOREIGN KEY (`MaNguoiTao`) REFERENCES `nguoidung` (`MaNguoiDung`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `FK_SoQuy_PhieuSuaChua` FOREIGN KEY (`SoPhieuSuaChua`) REFERENCES `phieusuachua` (`SoPhieuSuaChua`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Table structure for table `thuonghieudienthoai`

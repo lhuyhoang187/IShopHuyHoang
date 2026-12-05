@@ -1,27 +1,36 @@
 erDiagram
     %% =====================================================================
-    %% iShop Huy Hoàng - Sơ Đồ Quan Hệ Cơ Sở Dữ Liệu 3NF (28 Bảng, 361 Cột, 22 Khóa Ngoại)
+    %% iShop Huy Hoàng - Sơ Đồ Quan Hệ Cơ Sở Dữ Liệu 3NF (28 Bảng, 370 Cột, 31 Khóa Ngoại)
     %% Đồng bộ trực tiếp từ MySQL ishop_huyhoang - Tiếng Việt PascalCase
     %% Ký hiệu: ||--o{ (Bắt buộc 1-N) | |o--o{ (Tùy chọn 0..1-N)
     %% =====================================================================
 
     DanhMucLinhKien ||--o{ LinhKienSuaChua : "phân loại linh kiện (MaDanhMuc)"
+    DanhMucMauSac |o--o{ MauSacDienThoai : "chuẩn hóa bảng màu (MaMauDanhMuc)"
     DanhMucPhuKien ||--o{ SanPhamPhuKien : "phân loại phụ kiện (MaDanhMuc)"
     DonNhapHang ||--o{ ChiTietDonNhapHang : "gồm chi tiết nhập (SoDonNhap)"
+    DonNhapHang |o--o{ SoQuy : "chi tiền nhập kho (SoDonNhap)"
     HoaDon ||--o{ ChiTietHoaDon : "gồm sản phẩm (SoHoaDon)"
     HoaDon |o--o{ KhoDienThoai : "xuất bán IMEI (SoHoaDonBan)"
+    HoaDon |o--o{ SoQuy : "thu tiền hóa đơn (SoHoaDon)"
     KhachHang ||--o{ HoaDon : "mua hàng (MaKhachHang)"
     KhachHang ||--o{ LichHenSuaChua : "đặt lịch hẹn (MaKhachHang)"
     KhachHang ||--o{ PhieuSuaChua : "gửi sửa chữa (MaKhachHang)"
+    KhuyenMai |o--o{ HoaDon : "áp dụng ưu đãi (MaKhuyenMai)"
     LinhKienSuaChua |o--o{ LinhKienPhieuSuaChua : "xuất kho linh kiện (MaLinhKien)"
     LinhKienSuaChua ||--o{ TuongThichLinhKien : "tương thích dòng máy (MaLinhKien)"
     MauSacDienThoai ||--o{ BienTheDienThoai : "có dung lượng & giá (MaMauSac)"
+    NguoiDung |o--o{ CauHinhCuaHang : "cập nhật cấu hình (MaNguoiCapNhat)"
+    NguoiDung |o--o{ KhuyenMai : "tạo khuyến mãi (MaNguoiTao)"
+    NguoiDung |o--o{ PhanQuyenVaiTro : "cập nhật phân quyền (MaNguoiCapNhat)"
     NguoiDung |o--o{ PhieuSuaChua : "phụ trách KTV (MaKyThuatVien)"
+    NguoiDung |o--o{ SoQuy : "lập phiếu quỹ (MaNguoiTao)"
     NhaCungCap ||--o{ DonNhapHang : "cung cấp đơn nhập (MaNhaCungCap)"
     NhaCungCap |o--o{ KhoDienThoai : "nhập kho từ NCC (MaNhaCungCap)"
     PhieuSuaChua |o--o{ LichHenSuaChua : "liên kết phiếu sửa (SoPhieuSuaChua)"
     PhieuSuaChua ||--o{ LichSuTrangThaiSuaChua : "theo dõi tiến độ (SoPhieuSuaChua)"
     PhieuSuaChua ||--o{ LinhKienPhieuSuaChua : "sử dụng linh kiện (SoPhieuSuaChua)"
+    PhieuSuaChua |o--o{ SoQuy : "thu tiền sửa chữa (SoPhieuSuaChua)"
     SanPhamDienThoai ||--o{ KhoDienThoai : "quản lý theo IMEI (MaDienThoai)"
     SanPhamDienThoai ||--o{ MauSacDienThoai : "có các màu sắc (MaDienThoai)"
     ThuongHieuDienThoai |o--o{ DichVuSuaChua : "áp dụng bảng giá (MaThuongHieu)"
@@ -77,6 +86,7 @@ erDiagram
     MauSacDienThoai {
         varchar MaMauSac PK
         varchar MaDienThoai FK,UK
+        varchar MaMauDanhMuc FK
         varchar TenMau UK
         varchar MaMauHex
         text HinhAnh
@@ -267,6 +277,7 @@ erDiagram
         varchar MaHoaDon PK
         varchar SoHoaDon UK
         varchar MaKhachHang FK
+        varchar MaKhuyenMai FK
         double TamTinh
         double GiamGia
         double TongTien
@@ -318,8 +329,12 @@ erDiagram
         double SoTien
         varchar PhuongThucThanhToan
         varchar MaThamChieu
+        varchar SoHoaDon FK
+        varchar SoDonNhap FK
+        varchar SoPhieuSuaChua FK
         text MoTa
         varchar NguoiTao
+        varchar MaNguoiTao FK
         datetime NgayTao
         datetime NgayCapNhat
     }
@@ -340,6 +355,7 @@ erDiagram
         varchar DanhMucApDung
         varchar KieuBanner
         text DuLieuQR
+        varchar MaNguoiTao FK
         datetime NgayTao
         datetime NgayCapNhat
     }
@@ -469,6 +485,7 @@ erDiagram
         boolean QuyenQuanTri
         boolean QuyenKyThuat
         boolean QuyenThuNgan
+        varchar MaNguoiCapNhat FK
         datetime NgayTao
         datetime NgayCapNhat
     }
@@ -487,4 +504,5 @@ erDiagram
         boolean DuyetGiamGiaBanHang
         varchar ChanTrangHoaDon
         varchar ChinhSachDoiTra
+        varchar MaNguoiCapNhat FK
     }

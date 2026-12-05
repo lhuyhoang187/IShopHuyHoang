@@ -56,6 +56,15 @@ const FK_LABELS = {
   'PhieuSuaChua->LichHenSuaChua.SoPhieuSuaChua': 'liên kết phiếu sửa (SoPhieuSuaChua)',
   'ThuongHieuDienThoai->DichVuSuaChua.MaThuongHieu': 'áp dụng bảng giá (MaThuongHieu)',
   'ThuongHieuDienThoai->TuyChonDatLichSuaChua.MaThuongHieu': 'tùy chọn đặt lịch (MaThuongHieu)',
+  'DanhMucMauSac->MauSacDienThoai.MaMauDanhMuc': 'chuẩn hóa bảng màu (MaMauDanhMuc)',
+  'KhuyenMai->HoaDon.MaKhuyenMai': 'áp dụng ưu đãi (MaKhuyenMai)',
+  'NguoiDung->KhuyenMai.MaNguoiTao': 'tạo khuyến mãi (MaNguoiTao)',
+  'HoaDon->SoQuy.SoHoaDon': 'thu tiền hóa đơn (SoHoaDon)',
+  'DonNhapHang->SoQuy.SoDonNhap': 'chi tiền nhập kho (SoDonNhap)',
+  'PhieuSuaChua->SoQuy.SoPhieuSuaChua': 'thu tiền sửa chữa (SoPhieuSuaChua)',
+  'NguoiDung->SoQuy.MaNguoiTao': 'lập phiếu quỹ (MaNguoiTao)',
+  'NguoiDung->PhanQuyenVaiTro.MaNguoiCapNhat': 'cập nhật phân quyền (MaNguoiCapNhat)',
+  'NguoiDung->CauHinhCuaHang.MaNguoiCapNhat': 'cập nhật cấu hình (MaNguoiCapNhat)',
 };
 
 const MODULE_GROUPS = [

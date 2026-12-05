@@ -47,15 +47,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const adminRow = await db.queryOne(
+      "SELECT MaNguoiDung FROM NguoiDung WHERE VaiTro = 'admin' ORDER BY NgayTao ASC LIMIT 1"
+    );
+    const updatedByUserId =
+      (body.updatedBy
+        ? (await db.queryOne('SELECT MaNguoiDung FROM NguoiDung WHERE MaNguoiDung = ? LIMIT 1', [String(body.updatedBy)]))
+            ?.MaNguoiDung
+        : null) ||
+      adminRow?.MaNguoiDung ||
+      null;
+
     for (const perm of permissions) {
       if (perm.id) {
         await db.execute(
-          `INSERT INTO PhanQuyenVaiTro (MaQuyen, PhanHe, NhomChucNang, MoTa, QuyenQuanTri, QuyenKyThuat, QuyenThuNgan, NgayTao, NgayCapNhat)
-           VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
+          `INSERT INTO PhanQuyenVaiTro (MaQuyen, PhanHe, NhomChucNang, MoTa, QuyenQuanTri, QuyenKyThuat, QuyenThuNgan, MaNguoiCapNhat, NgayTao, NgayCapNhat)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
            ON DUPLICATE KEY UPDATE
              QuyenQuanTri = VALUES(QuyenQuanTri),
              QuyenKyThuat = VALUES(QuyenKyThuat),
              QuyenThuNgan = VALUES(QuyenThuNgan),
+             MaNguoiCapNhat = VALUES(MaNguoiCapNhat),
              NgayCapNhat = NOW()`,
           [
             perm.id,
@@ -65,6 +77,7 @@ export async function POST(request: NextRequest) {
             perm.admin ? 1 : 0,
             perm.tech ? 1 : 0,
             perm.cashier ? 1 : 0,
+            updatedByUserId,
           ]
         );
       }

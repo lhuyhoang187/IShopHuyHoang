@@ -71,12 +71,22 @@ export async function POST(request: NextRequest) {
     } = body;
 
     const existing = await db.queryOne(SELECT_SETTING_SQL, ['default']);
+    const adminRow = await db.queryOne(
+      "SELECT MaNguoiDung FROM NguoiDung WHERE VaiTro = 'admin' ORDER BY NgayTao ASC LIMIT 1"
+    );
+    const updatedByUserId =
+      (body.updatedBy
+        ? (await db.queryOne('SELECT MaNguoiDung FROM NguoiDung WHERE MaNguoiDung = ? LIMIT 1', [String(body.updatedBy)]))
+            ?.MaNguoiDung
+        : null) ||
+      adminRow?.MaNguoiDung ||
+      null;
 
     if (!existing) {
       await db.execute(
         `INSERT INTO CauHinhCuaHang
-         (MaCauHinh, TenCuaHang, DuongDayNong, DiaChi, Email, MaNganHang, SoTaiKhoan, TenTaiKhoan, GhiChuBaoHanhMacDinh, ChinhSachDoiTra, ChanTrangHoaDon, DuyetGiamGiaBanHang, NgayCapNhat)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())`,
+         (MaCauHinh, TenCuaHang, DuongDayNong, DiaChi, Email, MaNganHang, SoTaiKhoan, TenTaiKhoan, GhiChuBaoHanhMacDinh, ChinhSachDoiTra, ChanTrangHoaDon, DuyetGiamGiaBanHang, MaNguoiCapNhat, NgayCapNhat)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())`,
         [
           'default',
           sanitizeString(storeName || 'iShop Huy Hoàng', 150),
@@ -90,6 +100,7 @@ export async function POST(request: NextRequest) {
           sanitizeString(returnPolicy || 'Bảo hành 12 tháng máy mới.', 500),
           sanitizeString(receiptFooter || 'Cảm ơn quý khách!', 500),
           posDiscountRequiresApproval !== undefined ? (posDiscountRequiresApproval ? 1 : 0) : 1,
+          updatedByUserId,
         ]
       );
     } else {
@@ -111,7 +122,7 @@ export async function POST(request: NextRequest) {
         `UPDATE CauHinhCuaHang SET
            TenCuaHang = ?, DuongDayNong = ?, DiaChi = ?, Email = ?, MaNganHang = ?, SoTaiKhoan = ?,
            TenTaiKhoan = ?, GhiChuBaoHanhMacDinh = ?, ChinhSachDoiTra = ?, ChanTrangHoaDon = ?,
-           DuyetGiamGiaBanHang = ?, NgayCapNhat = NOW()
+           DuyetGiamGiaBanHang = ?, MaNguoiCapNhat = ?, NgayCapNhat = NOW()
          WHERE MaCauHinh = ?`,
         [
           newStoreName,
@@ -125,6 +136,7 @@ export async function POST(request: NextRequest) {
           newReturnPolicy,
           newReceiptFooter,
           newPosDiscountRequiresApproval,
+          updatedByUserId,
           'default',
         ]
       );
