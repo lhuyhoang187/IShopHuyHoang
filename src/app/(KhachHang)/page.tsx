@@ -79,7 +79,7 @@ function FadeInUp({
     <div
       ref={domRef}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-1000 ease-out transform ${
+      className={`max-w-full min-w-0 transition-all duration-1000 ease-out transform ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
       } ${className}`}
     >
@@ -100,7 +100,7 @@ function BrandMarquee() {
 
   return (
     <div
-      className="w-full overflow-hidden"
+      className="w-full max-w-full min-w-0 overflow-hidden"
       style={{
         maskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
         WebkitMaskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
@@ -110,7 +110,7 @@ function BrandMarquee() {
         {repeated.map((brand, idx) => (
           <div
             key={`${brand.name}-${idx}`}
-            className="flex-shrink-0 px-8 opacity-75 hover:opacity-100 transition-opacity flex items-center gap-2 font-mono text-xs tracking-widest text-gray-200 uppercase font-bold"
+            className="flex-shrink-0 px-5 sm:px-8 opacity-75 hover:opacity-100 transition-opacity flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-widest text-gray-200 uppercase font-bold"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
             <span>{brand.label}</span>
@@ -397,18 +397,18 @@ export default function CustomerHomePage() {
         </div>
 
         {/* Main Center Content with Word-By-Word Staggered Animation & Cỡ Chữ To Lớn */}
-        <div className="relative z-20 flex-1 flex flex-col items-center justify-center text-center px-6 sm:px-12 py-16 max-w-5xl mx-auto my-auto">
+        <div className="relative z-20 flex-1 w-full min-w-0 flex flex-col items-center justify-center text-center px-4 sm:px-8 lg:px-12 py-10 sm:py-16 max-w-5xl mx-auto my-auto">
           {/* Top Badge */}
-          <FadeInUp delay={100}>
-            <div className="px-4 py-2 rounded-full bg-slate-950/60 border border-white/20 text-xs font-bold text-slate-100 mb-8 backdrop-blur-md inline-flex items-center gap-2 shadow-lg">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>✨ Showroom Flagship 2026 • iShop Huy Hoàng</span>
+          <FadeInUp delay={100} className="w-full flex justify-center">
+            <div className="max-w-full px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-slate-950/60 border border-white/20 text-[11px] sm:text-xs font-bold text-slate-100 mb-6 sm:mb-8 backdrop-blur-md inline-flex items-center gap-2 shadow-lg">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span className="truncate">✨ Showroom Flagship 2026 • iShop Huy Hoàng</span>
             </div>
           </FadeInUp>
 
           {/* Main Heading */}
-          <FadeInUp delay={250}>
-            <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-center leading-[1.12] text-white drop-shadow-2xl">
+          <FadeInUp delay={250} className="w-full">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-5 sm:mb-6 text-center leading-[1.14] text-white drop-shadow-2xl break-words">
               Đẳng cấp Apple <br className="hidden sm:inline" />
               cho những{' '}
               <span className="font-serif italic font-normal text-amber-300 inline-block whitespace-nowrap drop-shadow-lg">
@@ -418,24 +418,24 @@ export default function CustomerHomePage() {
           </FadeInUp>
 
           {/* Secondary Text */}
-          <FadeInUp delay={400}>
-            <p className="text-[17px] text-slate-100 max-w-2xl text-center leading-relaxed mb-10 mx-auto drop-shadow-md font-medium">
+          <FadeInUp delay={400} className="w-full">
+            <p className="text-sm sm:text-base md:text-[17px] text-slate-100 max-w-2xl text-center leading-relaxed mb-8 sm:mb-10 mx-auto drop-shadow-md font-medium px-1">
               Hệ thống bán lẻ iPhone 18 Series &amp; siêu phẩm màn hình gập iPhone Duo 100% nguyên seal chưa active, bảo hành 1 đổi 1 trong 30 ngày và dịch vụ sửa chữa iCare 30 phút lấy liền minh bạch số 1 TP.HCM.
             </p>
           </FadeInUp>
 
           {/* CTA Buttons - Vào thẳng trang chủ */}
-          <FadeInUp delay={550}>
-            <div className="flex flex-wrap items-center justify-center gap-4">
+          <FadeInUp delay={550} className="w-full">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <Link
                 href="/DienThoai"
-                className="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-white text-sm font-extrabold px-8 py-3.5 rounded-full shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:scale-105 transition-all"
+                className="press-tactile bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-white text-xs sm:text-sm font-extrabold px-6 sm:px-8 py-3 sm:py-3.5 rounded-full shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:scale-105 transition-all"
               >
                 Khám Phá iPhone 18 &amp; Duo
               </Link>
               <Link
                 href="/GioiThieu"
-                className="bg-slate-950/80 hover:bg-slate-900 text-white text-sm font-bold px-8 py-3.5 rounded-full border border-white/20 backdrop-blur-md shadow-lg transition-all hover:scale-105"
+                className="press-tactile bg-slate-950/80 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold px-6 sm:px-8 py-3 sm:py-3.5 rounded-full border border-white/20 backdrop-blur-md shadow-lg transition-all hover:scale-105"
               >
                 Tìm Hiểu Về Shop
               </Link>
@@ -443,59 +443,59 @@ export default function CustomerHomePage() {
           </FadeInUp>
 
           {/* Marquee: Được các nhà lãnh đạo ngành tin dùng */}
-          <div className="w-full mt-20">
-            <FadeInUp delay={700}>
-              <p className="text-sm text-slate-200 font-bold mb-8 text-center drop-shadow-md">
-                Được các nhà lãnh đạo ngành & hơn 50.000 khách hàng tin dùng
+          <div className="w-full max-w-full min-w-0 overflow-hidden mt-12 sm:mt-16 lg:mt-20">
+            <FadeInUp delay={700} className="w-full max-w-full min-w-0">
+              <p className="text-xs sm:text-sm text-slate-200 font-bold mb-5 sm:mb-8 text-center drop-shadow-md px-2">
+                Được các nhà lãnh đạo ngành &amp; hơn 50.000 khách hàng tin dùng
               </p>
               <BrandMarquee />
             </FadeInUp>
           </div>
 
           {/* 4 Feature Chips - Di chuyển vào mềm mại */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-12 w-full max-w-4xl opacity-95">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 mt-8 sm:mt-12 w-full max-w-4xl opacity-95">
             <Link
               href="/DienThoai/iphone-18-pro-max"
-              className="p-4 rounded-2xl bg-slate-950/60 hover:bg-slate-900/80 border border-white/20 hover:border-amber-400/80 backdrop-blur-md text-left transition-all group shadow-xl"
+              className="press-tactile p-3 sm:p-4 rounded-2xl bg-slate-950/60 hover:bg-slate-900/80 border border-white/20 hover:border-amber-400/80 backdrop-blur-md text-left transition-all group shadow-xl min-w-0"
             >
-              <div className="flex items-center gap-2 text-amber-400 mb-1.5">
-                <Smartphone className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                <span className="text-sm sm:text-base font-extrabold text-white">iPhone 18 &amp; Duo</span>
+              <div className="flex items-center gap-1.5 sm:gap-2 text-amber-400 mb-1 sm:mb-1.5">
+                <Smartphone className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 transition-transform shrink-0" />
+                <span className="text-xs sm:text-sm md:text-base font-extrabold text-white truncate">iPhone 18 &amp; Duo</span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-200 font-medium">Chip A20 Pro 2nm, 100% Seal</p>
+              <p className="text-[11px] sm:text-xs md:text-sm text-slate-200 font-medium leading-snug">Chip A20 Pro 2nm, 100% Seal</p>
             </Link>
 
             <Link
               href="/BaoHanh"
-              className="p-4 rounded-2xl bg-slate-950/60 hover:bg-slate-900/80 border border-white/20 hover:border-emerald-400/80 backdrop-blur-md text-left transition-all group shadow-xl"
+              className="press-tactile p-3 sm:p-4 rounded-2xl bg-slate-950/60 hover:bg-slate-900/80 border border-white/20 hover:border-emerald-400/80 backdrop-blur-md text-left transition-all group shadow-xl min-w-0"
             >
-              <div className="flex items-center gap-2 text-emerald-400 mb-1.5">
-                <ShieldCheck className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                <span className="text-sm sm:text-base font-extrabold text-white">Bảo Hành IMEI</span>
+              <div className="flex items-center gap-1.5 sm:gap-2 text-emerald-400 mb-1 sm:mb-1.5">
+                <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 transition-transform shrink-0" />
+                <span className="text-xs sm:text-sm md:text-base font-extrabold text-white truncate">Bảo Hành IMEI</span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-200 font-medium">12 tháng 1 đổi 1 tận nơi</p>
+              <p className="text-[11px] sm:text-xs md:text-sm text-slate-200 font-medium leading-snug">12 tháng 1 đổi 1 tận nơi</p>
             </Link>
 
             <Link
               href="/SuaChua"
-              className="p-4 rounded-2xl bg-slate-950/60 hover:bg-slate-900/80 border border-white/20 hover:border-cyan-400/80 backdrop-blur-md text-left transition-all group shadow-xl"
+              className="press-tactile p-3 sm:p-4 rounded-2xl bg-slate-950/60 hover:bg-slate-900/80 border border-white/20 hover:border-cyan-400/80 backdrop-blur-md text-left transition-all group shadow-xl min-w-0"
             >
-              <div className="flex items-center gap-2 text-cyan-400 mb-1.5">
-                <Wrench className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                <span className="text-sm sm:text-base font-extrabold text-white">iCare 30 Phút</span>
+              <div className="flex items-center gap-1.5 sm:gap-2 text-cyan-400 mb-1 sm:mb-1.5">
+                <Wrench className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 transition-transform shrink-0" />
+                <span className="text-xs sm:text-sm md:text-base font-extrabold text-white truncate">iCare 30 Phút</span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-200 font-medium">Xem trực tiếp, lấy liền</p>
+              <p className="text-[11px] sm:text-xs md:text-sm text-slate-200 font-medium leading-snug">Xem trực tiếp, lấy liền</p>
             </Link>
 
             <Link
               href="/ThanhToan"
-              className="p-4 rounded-2xl bg-slate-950/60 hover:bg-slate-900/80 border border-white/20 hover:border-purple-400/80 backdrop-blur-md text-left transition-all group shadow-xl"
+              className="press-tactile p-3 sm:p-4 rounded-2xl bg-slate-950/60 hover:bg-slate-900/80 border border-white/20 hover:border-purple-400/80 backdrop-blur-md text-left transition-all group shadow-xl min-w-0"
             >
-              <div className="flex items-center gap-2 text-purple-400 mb-1.5">
-                <Zap className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                <span className="text-sm sm:text-base font-extrabold text-white">Napas 247</span>
+              <div className="flex items-center gap-1.5 sm:gap-2 text-purple-400 mb-1 sm:mb-1.5">
+                <Zap className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 transition-transform shrink-0" />
+                <span className="text-xs sm:text-sm md:text-base font-extrabold text-white truncate">Napas 247</span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-200 font-medium">VietQR thanh toán 0% phí</p>
+              <p className="text-[11px] sm:text-xs md:text-sm text-slate-200 font-medium leading-snug">VietQR thanh toán 0% phí</p>
             </Link>
           </div>
         </div>
