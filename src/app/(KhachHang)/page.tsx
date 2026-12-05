@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Smartphone,
   ShieldCheck,
@@ -39,6 +39,13 @@ import {
 import { IShopStore } from '@/ThuVien/KhoDuLieu';
 import { PhoneProduct, AccessoryProduct } from '@/ThuVien/KieuDuLieu';
 import { formatVND } from '@/ThuVien/ThanhToanVietQR';
+import {
+  HienKhiCuon,
+  MOTION_EASE,
+  MucHienTuanTu,
+  ThanhChiBaoTruot,
+  kichHoatHieuUngThemGio,
+} from '@/ThanhPhan/DungChung/HieuUngChuyenDong';
 function FadeInUp({
   children,
   delay = 0,
@@ -514,40 +521,42 @@ export default function CustomerHomePage() {
         id="about-shop"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28"
       >
-        <div className="glass-panel rounded-3xl p-8 sm:p-12 border border-amber-300/70 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
-          {/* Subtle Background Nebula */}
-          <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-amber-500/10 blur-[130px] rounded-full pointer-events-none" />
+        <HienKhiCuon direction="up">
+          <div className="glass-panel rounded-3xl p-8 sm:p-12 border border-amber-300/70 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
+            {/* Subtle Background Nebula */}
+            <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-amber-500/10 blur-[130px] rounded-full pointer-events-none" />
 
-          <div className="space-y-4 max-w-2xl text-center lg:text-left">
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full badge-glow-gold text-xs sm:text-sm font-bold">
-              <Building2 className="w-4 h-4 text-amber-600" />
-              <span>CÂU CHUYỆN THƯƠNG HIỆU • 10 NĂM TỪ 2016</span>
+            <div className="space-y-4 max-w-2xl text-center lg:text-left">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full badge-glow-gold text-xs sm:text-sm font-bold">
+                <Building2 className="w-4 h-4 text-amber-600" />
+                <span>CÂU CHUYỆN THƯƠNG HIỆU • 10 NĂM TỪ 2016</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight tracking-tight">
+                Về iShop Huy Hoàng <br />
+                <span className="text-gradient-gold">Đẳng Cấp Apple & Dịch Vụ iCare Số 1 TP.HCM</span>
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
+                Hơn 10 năm phục vụ trên 50.000 khách hàng với tiêu chuẩn 100% nguyên seal chưa active, chính sách 1 đổi 1 trong 30 ngày và trung tâm kỹ thuật iCare sửa chữa minh bạch lấy liền trong 30 phút.
+              </p>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight tracking-tight">
-              Về iShop Huy Hoàng <br />
-              <span className="text-gradient-gold">Đẳng Cấp Apple & Dịch Vụ iCare Số 1 TP.HCM</span>
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-              Hơn 10 năm phục vụ trên 50.000 khách hàng với tiêu chuẩn 100% nguyên seal chưa active, chính sách 1 đổi 1 trong 30 ngày và trung tâm kỹ thuật iCare sửa chữa minh bạch lấy liền trong 30 phút.
-            </p>
-          </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
-            <Link
-              href="/GioiThieu"
-              className="btn-dark px-8 py-4 rounded-full bg-slate-900 text-white font-black text-sm sm:text-base hover:bg-black transition-all shadow-xl hover:scale-105 inline-flex items-center gap-2"
-            >
-              <span className="text-white font-bold">Xem Câu Chuyện & Showroom</span>
-              <ArrowRight className="w-4 h-4 text-amber-400" />
-            </Link>
-            <Link
-              href="/GioiThieu"
-              className="px-6 py-4 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm sm:text-base border border-slate-200 shadow-sm transition-all"
-            >
-              4 Cam Kết Vàng
-            </Link>
+            <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+              <Link
+                href="/GioiThieu"
+                className="btn-dark press-tactile px-8 py-4 rounded-full bg-slate-900 text-white font-black text-sm sm:text-base hover:bg-black shadow-xl hover:scale-[1.03] inline-flex items-center gap-2"
+              >
+                <span className="text-white font-bold">Xem Câu Chuyện & Showroom</span>
+                <ArrowRight className="w-4 h-4 text-amber-400" />
+              </Link>
+              <Link
+                href="/GioiThieu"
+                className="press-tactile px-6 py-4 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm sm:text-base border border-slate-200 shadow-sm"
+              >
+                4 Cam Kết Vàng
+              </Link>
+            </div>
           </div>
-        </div>
+        </HienKhiCuon>
       </section>
 
       {/* =========================================================================
@@ -836,18 +845,24 @@ export default function CustomerHomePage() {
                 }}
                 className="rounded-3xl transition-all duration-500"
               >
-                <div className="glass-card rounded-3xl p-7 border border-amber-200/80 relative overflow-hidden backdrop-blur-2xl shadow-xl">
+                <div className="glass-card product-card-interactive rounded-3xl p-7 border border-amber-200/80 relative overflow-hidden backdrop-blur-2xl shadow-xl">
                   <div className="relative aspect-square rounded-2xl overflow-hidden mb-6 bg-slate-100 border border-slate-200/80 flex items-center justify-center">
-                    {activeHeroColor?.imageUrl ? (
-                      <img
-                        key={activeHeroColor.imageUrl}
-                        src={activeHeroColor.imageUrl}
-                        alt={heroDisplayName}
-                        className="w-full h-full object-cover hover:scale-105 transition-all duration-500 animate-in fade-in"
-                      />
-                    ) : (
-                      <Smartphone className="w-16 h-16 text-slate-300" />
-                    )}
+                    <AnimatePresence mode="wait">
+                      {activeHeroColor?.imageUrl ? (
+                        <motion.img
+                          key={activeHeroColor.imageUrl}
+                          src={activeHeroColor.imageUrl}
+                          alt={heroDisplayName}
+                          initial={{ opacity: 0, scale: 0.96 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 1.03 }}
+                          transition={{ duration: 0.28, ease: MOTION_EASE }}
+                          className="product-card-img w-full h-full object-cover"
+                        />
+                      ) : (
+                        <Smartphone className="w-16 h-16 text-slate-300" />
+                      )}
+                    </AnimatePresence>
                     <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-black bg-gradient-to-r from-amber-400 to-amber-500 text-white shadow-md">
                       HOT NHẤT 2026
                     </div>
@@ -882,10 +897,10 @@ export default function CustomerHomePage() {
                           onClick={() => setHeroColorIdx(idx)}
                           title={c.name}
                           style={{ backgroundColor: c.hex }}
-                          className={`w-7 h-7 rounded-full border transition-all cursor-pointer ${
+                          className={`press-tactile w-7 h-7 rounded-full border transition-all cursor-pointer ${
                             heroColorIdx === idx
                               ? 'border-amber-600 scale-125 shadow-[0_0_12px_rgba(217,119,6,0.5)] ring-2 ring-amber-400/40'
-                              : 'border-slate-300 opacity-80 hover:opacity-100'
+                              : 'border-slate-300 opacity-80 hover:opacity-100 hover:scale-110'
                           }`}
                         />
                       ))}
@@ -898,35 +913,37 @@ export default function CustomerHomePage() {
         </div>
       </section>
 
-      {/* 4. FLASH SALE BANNER NEON - Phóng to và phát sáng từ trung tâm */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-zoom-in">
-        <div className="relative rounded-3xl p-7 sm:p-11 bg-gradient-to-r from-amber-50/90 via-orange-50/80 to-rose-50/90 border-2 border-amber-300/80 overflow-hidden shadow-[0_15px_40px_rgba(245,158,11,0.18)]">
-          {/* Vùng hiệu ứng ánh sáng nền dịu nhẹ */}
-          <div className="absolute -top-24 -left-24 w-72 h-72 bg-amber-400/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-rose-400/20 rounded-full blur-3xl pointer-events-none" />
+      {/* 4. FLASH SALE BANNER NEON - Xuất hiện phóng nhẹ mượt mà khi cuộn */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <HienKhiCuon direction="scale">
+          <div className="relative rounded-3xl p-7 sm:p-11 bg-gradient-to-r from-amber-50/90 via-orange-50/80 to-rose-50/90 border-2 border-amber-300/80 overflow-hidden shadow-[0_15px_40px_rgba(245,158,11,0.18)]">
+            {/* Vùng hiệu ứng ánh sáng nền dịu nhẹ */}
+            <div className="absolute -top-24 -left-24 w-72 h-72 bg-amber-400/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-rose-400/20 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="space-y-3 text-center md:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100/80 text-rose-700 font-black text-xs sm:text-sm border border-rose-300/80 animate-pulse">
-                <Flame className="w-4 h-4 text-rose-600 fill-rose-500" />
-                <span>FLASH SALE GIỜ VÀNG HÔM NAY</span>
+            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+              <div className="space-y-3 text-center md:text-left">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100/80 text-rose-700 font-black text-xs sm:text-sm border border-rose-300/80 animate-pulse">
+                  <Flame className="w-4 h-4 text-rose-600 fill-rose-500" />
+                  <span>FLASH SALE GIỜ VÀNG HÔM NAY</span>
+                </div>
+                <h3 className="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
+                  Giảm Đến <span className="text-amber-600">2.000.000đ</span> Cho Khách Hàng Đặt Trước Qua VietQR
+                </h3>
+                <p className="text-sm sm:text-base text-slate-600 font-medium">
+                  Tặng kèm củ sạc GaN 65W + Kính cường lực KingKong + Voucher sửa chữa iCare trị giá 500.000đ.
+                </p>
               </div>
-              <h3 className="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
-                Giảm Đến <span className="text-amber-600">2.000.000đ</span> Cho Khách Hàng Đặt Trước Qua VietQR
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600 font-medium">
-                Tặng kèm củ sạc GaN 65W + Kính cường lực KingKong + Voucher sửa chữa iCare trị giá 500.000đ.
-              </p>
-            </div>
 
-            <Link
-              href="/DienThoai"
-              className="btn-dark px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 text-white font-black text-sm sm:text-base shadow-xl shadow-amber-500/30 shrink-0 transition-transform hover:scale-105 inline-flex items-center gap-2"
-            >
-              <span className="text-white font-bold">Săn Deal Ngay ⚡</span>
-            </Link>
+              <Link
+                href="/DienThoai"
+                className="btn-dark press-tactile px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 text-white font-black text-sm sm:text-base shadow-xl shadow-amber-500/30 shrink-0 hover:scale-[1.03] inline-flex items-center gap-2"
+              >
+                <span className="text-white font-bold">Săn Deal Ngay ⚡</span>
+              </Link>
+            </div>
           </div>
-        </div>
+        </HienKhiCuon>
       </section>
 
       {/* 5. SHOWROOM DANH SÁCH MÁY MỚI (Tồn kho & IMEI Thực tế) - Di chuyển từ TRÁI và PHẢI so le */}
@@ -1005,264 +1022,282 @@ export default function CustomerHomePage() {
             />
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 no-scrollbar">
             <button
               onClick={() => setSelectedBrand('All')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer ${
+              className={`press-tactile relative px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-colors cursor-pointer ${
                 selectedBrand === 'All'
-                  ? 'btn-gold text-white font-black shadow-sm'
+                  ? 'text-white font-black'
                   : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
-              Tất cả ({phones.length})
+              {selectedBrand === 'All' && (
+                <ThanhChiBaoTruot
+                  layoutId="home-brand-pill"
+                  className="rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 shadow-md shadow-amber-500/30"
+                />
+              )}
+              <span className="relative z-10">Tất cả ({phones.length})</span>
             </button>
-            {availableBrands.map((brand) => (
-              <button
-                key={brand}
-                onClick={() => setSelectedBrand(brand)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer ${
-                  selectedBrand === brand
-                    ? 'btn-gold text-white font-black shadow-sm'
-                    : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
-                }`}
-              >
-                {brand} ({phones.filter((p) => p.brand === brand).length})
-              </button>
-            ))}
+            {availableBrands.map((brand) => {
+              const isSelected = selectedBrand === brand;
+              return (
+                <button
+                  key={brand}
+                  onClick={() => setSelectedBrand(brand)}
+                  className={`press-tactile relative px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'text-white font-black'
+                      : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  {isSelected && (
+                    <ThanhChiBaoTruot
+                      layoutId="home-brand-pill"
+                      className="rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 shadow-md shadow-amber-500/30"
+                    />
+                  )}
+                  <span className="relative z-10">
+                    {brand} ({phones.filter((p) => p.brand === brand).length})
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-          {displayedHomePhones.map((phone, idx) => {
-            const isComparing = compareIds.includes(phone.id);
-            const lowestCapacity = phone.capacities?.[0];
-            const availableStock = IShopStore.getProductAvailableStock({
-              productId: phone.id,
-              type: 'phone',
-              color: phone.colors?.[0]?.name,
-              capacity: lowestCapacity?.size,
-            });
-            const isOutOfStock = availableStock <= 0;
-            // So le: chẵn từ TRÁI sang, lẻ từ PHẢI sang
-            const flyClass = idx % 2 === 0 ? 'reveal-fly-left' : 'reveal-fly-right';
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <AnimatePresence mode="popLayout">
+            {displayedHomePhones.map((phone, idx) => {
+              const isComparing = compareIds.includes(phone.id);
+              const lowestCapacity = phone.capacities?.[0];
+              const availableStock = IShopStore.getProductAvailableStock({
+                productId: phone.id,
+                type: 'phone',
+                color: phone.colors?.[0]?.name,
+                capacity: lowestCapacity?.size,
+              });
+              const isOutOfStock = availableStock <= 0;
 
-            return (
-              <div
-                key={phone.id}
-                style={{ transitionDelay: `${(idx % 3) * 150}ms` }}
-                className={`glass-card rounded-3xl p-5 sm:p-7 border border-amber-200/80 hover:border-amber-400/80 flex flex-col justify-between transition-all duration-300 group shadow-sm hover:shadow-xl ${flyClass}`}
-              >
-                <div>
-                  <div className="relative aspect-square rounded-2xl overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200 border border-slate-200/80 mb-6 p-5 flex items-center justify-center">
-                    {phone.colors?.[0]?.imageUrl ? (
-                      <img
-                        src={phone.colors[0].imageUrl}
-                        alt={phone.name}
-                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <Smartphone className="w-14 h-14 text-slate-300" />
-                    )}
-                    <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 shadow-sm">
-                      Mới 100% Nguyên Seal
-                    </div>
-
-                    {/* Stock badge top-right */}
-                    <div className="absolute top-3 right-3">
-                      {availableStock > 5 ? (
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-300 shadow-sm flex items-center gap-1.5 backdrop-blur-xs">
-                          Còn {availableStock} máy
-                        </span>
-                      ) : availableStock > 0 ? (
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-50 text-amber-900 border border-amber-300 shadow-sm flex items-center gap-1.5 backdrop-blur-xs">
-                          Chỉ còn {availableStock} máy
-                        </span>
-                      ) : (
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-rose-50 text-rose-700 border border-rose-300 shadow-sm backdrop-blur-xs">
-                          ✕ Tạm hết hàng
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between text-sm mb-1.5">
-                    <span className="text-slate-500 font-bold">{phone.brand}</span>
-                    <span className={`font-mono font-bold flex items-center gap-1.5 ${availableStock > 0 ? (availableStock <= 3 ? 'text-amber-800' : 'text-emerald-700') : 'text-rose-600'}`}>
-                      {availableStock > 0 ? `Kho sẵn: ${availableStock} máy` : 'Tạm hết hàng'}
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg sm:text-xl font-black text-slate-900 group-hover:text-amber-700 transition-colors">
-                    {phone.name}
-                  </h3>
-
-                  <div className="flex items-center gap-2 mt-2.5">
-                    {phone.colors.map((c) => (
-                      <span
-                        key={c.id}
-                        style={{ backgroundColor: c.hex }}
-                        className="w-4 h-4 rounded-full border border-slate-300 shadow-sm"
-                        title={c.name}
-                      />
-                    ))}
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-slate-200 flex items-baseline justify-between">
+              return (
+                <MucHienTuanTu key={phone.id} index={idx} className="h-full">
+                  <div className="glass-card product-card-interactive h-full rounded-3xl p-5 sm:p-7 border border-amber-200/80 flex flex-col justify-between group shadow-sm">
                     <div>
-                      <span className="text-xs sm:text-sm text-slate-500 font-medium block">Giá niêm yết từ:</span>
-                      <span className="text-xl sm:text-2xl font-black text-amber-700">
-                        {formatVND(phone.capacities[0]?.price || 0)}
-                      </span>
+                      <div className="relative aspect-square rounded-2xl overflow-hidden bg-gradient-to-b from-slate-100 to-slate-200 border border-slate-200/80 mb-6 p-5 flex items-center justify-center">
+                        {phone.colors?.[0]?.imageUrl ? (
+                          <img
+                            src={phone.colors[0].imageUrl}
+                            alt={phone.name}
+                            className="product-card-img w-full h-full object-contain"
+                          />
+                        ) : (
+                          <Smartphone className="w-14 h-14 text-slate-300" />
+                        )}
+                        <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 shadow-sm">
+                          Mới 100% Nguyên Seal
+                        </div>
+
+                        {/* Stock badge top-right */}
+                        <div className="absolute top-3 right-3">
+                          {availableStock > 5 ? (
+                            <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-300 shadow-sm flex items-center gap-1.5 backdrop-blur-xs">
+                              Còn {availableStock} máy
+                            </span>
+                          ) : availableStock > 0 ? (
+                            <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-50 text-amber-900 border border-amber-300 shadow-sm flex items-center gap-1.5 backdrop-blur-xs">
+                              Chỉ còn {availableStock} máy
+                            </span>
+                          ) : (
+                            <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-rose-50 text-rose-700 border border-rose-300 shadow-sm backdrop-blur-xs">
+                              ✕ Tạm hết hàng
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between text-sm mb-1.5">
+                        <span className="text-slate-500 font-bold">{phone.brand}</span>
+                        <span className={`font-mono font-bold flex items-center gap-1.5 ${availableStock > 0 ? (availableStock <= 3 ? 'text-amber-800' : 'text-emerald-700') : 'text-rose-600'}`}>
+                          {availableStock > 0 ? `Kho sẵn: ${availableStock} máy` : 'Tạm hết hàng'}
+                        </span>
+                      </div>
+
+                      <h3 className="text-lg sm:text-xl font-black text-slate-900 group-hover:text-amber-700 transition-colors">
+                        {phone.name}
+                      </h3>
+
+                      <div className="flex items-center gap-2 mt-2.5">
+                        {phone.colors.map((c) => (
+                          <span
+                            key={c.id}
+                            style={{ backgroundColor: c.hex }}
+                            className="w-4 h-4 rounded-full border border-slate-300 shadow-sm"
+                            title={c.name}
+                          />
+                        ))}
+                      </div>
+
+                      <div className="mt-5 pt-4 border-t border-slate-200 flex items-baseline justify-between">
+                        <div>
+                          <span className="text-xs sm:text-sm text-slate-500 font-medium block">Giá niêm yết từ:</span>
+                          <span className="text-xl sm:text-2xl font-black text-amber-700">
+                            {formatVND(phone.capacities[0]?.price || 0)}
+                          </span>
+                        </div>
+                        {(phone.capacities[0]?.originalPrice || 0) > (phone.capacities[0]?.price || 0) && (
+                          <span className="text-xs sm:text-sm text-slate-400 line-through font-medium">
+                            {formatVND(phone.capacities[0]?.originalPrice || 0)}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Thông tin số lượng hiện đang có ở kho */}
+                      <div className="mt-3 flex items-center justify-between bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl text-xs">
+                        <span className="text-slate-600 font-bold flex items-center gap-1.5">
+                          <PackageCheck className="w-3.5 h-3.5 text-blue-600" />
+                          <span>Tồn kho hiện có:</span>
+                        </span>
+                        {availableStock > 0 ? (
+                          <span className={`font-mono font-black ${availableStock <= 3 ? 'text-amber-800' : 'text-emerald-700'}`}>
+                            Còn <span className="underline">{availableStock}</span> máy ({lowestCapacity?.size})
+                          </span>
+                        ) : (
+                          <span className="font-bold text-rose-600">
+                            Tạm hết hàng ({lowestCapacity?.size})
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Hiển thị điểm thưởng theo giá sản phẩm */}
+                      <div className="mt-2 flex items-center justify-between bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-xl">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700">
+                          <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                          <span>Tích lũy điểm:</span>
+                        </div>
+                        <span className="text-xs font-black text-amber-900 bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">
+                          +{Math.floor(((phone.capacities[0]?.price || 0) * (phoneQuantities[phone.id] || 1)) / 10000).toLocaleString('vi-VN')} pts
+                        </span>
+                      </div>
                     </div>
-                    {(phone.capacities[0]?.originalPrice || 0) > (phone.capacities[0]?.price || 0) && (
-                      <span className="text-xs sm:text-sm text-slate-400 line-through font-medium">
-                        {formatVND(phone.capacities[0]?.originalPrice || 0)}
-                      </span>
-                    )}
-                  </div>
 
-                  {/* Thông tin số lượng hiện đang có ở kho */}
-                  <div className="mt-3 flex items-center justify-between bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl text-xs">
-                    <span className="text-slate-600 font-bold flex items-center gap-1.5">
-                      <PackageCheck className="w-3.5 h-3.5 text-blue-600" />
-                      <span>Tồn kho hiện có:</span>
-                    </span>
-                    {availableStock > 0 ? (
-                      <span className={`font-mono font-black ${availableStock <= 3 ? 'text-amber-800' : 'text-emerald-700'}`}>
-                        Còn <span className="underline">{availableStock}</span> máy ({lowestCapacity?.size})
-                      </span>
-                    ) : (
-                      <span className="font-bold text-rose-600">
-                        Tạm hết hàng ({lowestCapacity?.size})
-                      </span>
-                    )}
-                  </div>
+                    <div className="pt-4 mt-3 border-t border-slate-200 space-y-2.5">
+                      {/* Bộ nút dấu cộng (+) và trừ (-) để tiện đặt 1 lần nhiều máy */}
+                      <div className="flex items-center justify-between bg-slate-50 p-2 rounded-xl border border-slate-200">
+                        <span className="text-xs font-bold text-slate-700">Số lượng đặt:</span>
+                        <div className="flex items-center gap-2 bg-white px-2 py-1 rounded-lg border border-slate-300 shadow-sm">
+                          <button
+                            type="button"
+                            disabled={isOutOfStock || (phoneQuantities[phone.id] || 1) <= 1}
+                            onClick={() => {
+                              setPhoneQuantities((prev) => ({
+                                ...prev,
+                                [phone.id]: Math.max(1, (prev[phone.id] || 1) - 1),
+                              }));
+                            }}
+                            className="press-tactile p-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors disabled:opacity-30 cursor-pointer"
+                            title="Giảm số lượng"
+                          >
+                            <Minus className="w-3.5 h-3.5" />
+                          </button>
+                          <span className="text-xs font-black text-slate-900 w-6 text-center">
+                            {isOutOfStock ? 0 : (phoneQuantities[phone.id] || 1)}
+                          </span>
+                          <button
+                            type="button"
+                            disabled={isOutOfStock || (phoneQuantities[phone.id] || 1) >= availableStock}
+                            onClick={() => {
+                              const current = phoneQuantities[phone.id] || 1;
+                              if (current >= availableStock) {
+                                setToastMessage({
+                                  message: `Kho hiện chỉ còn ${availableStock} máy (${lowestCapacity?.size}). Không thể chọn thêm!`,
+                                  type: 'error',
+                                });
+                                setTimeout(() => setToastMessage(null), 3000);
+                                return;
+                              }
+                              setPhoneQuantities((prev) => ({
+                                ...prev,
+                                [phone.id]: current + 1,
+                              }));
+                            }}
+                            className="press-tactile p-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors disabled:opacity-30 cursor-pointer"
+                            title="Tăng số lượng"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
 
-                  {/* Hiển thị điểm thưởng theo giá sản phẩm */}
-                  <div className="mt-2 flex items-center justify-between bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-xl">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                      <span>Tích lũy điểm:</span>
-                    </div>
-                    <span className="text-xs font-black text-amber-900 bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">
-                      +{Math.floor(((phone.capacities[0]?.price || 0) * (phoneQuantities[phone.id] || 1)) / 10000).toLocaleString('vi-VN')} pts
-                    </span>
-                  </div>
-                </div>
-
-                <div className="pt-4 mt-3 border-t border-slate-200 space-y-2.5">
-                  {/* Bộ nút dấu cộng (+) và trừ (-) để tiện đặt 1 lần nhiều máy */}
-                  <div className="flex items-center justify-between bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span className="text-xs font-bold text-slate-700">Số lượng đặt:</span>
-                    <div className="flex items-center gap-2 bg-white px-2 py-1 rounded-lg border border-slate-300 shadow-sm">
-                      <button
-                        type="button"
-                        disabled={isOutOfStock || (phoneQuantities[phone.id] || 1) <= 1}
-                        onClick={() => {
-                          setPhoneQuantities((prev) => ({
-                            ...prev,
-                            [phone.id]: Math.max(1, (prev[phone.id] || 1) - 1),
-                          }));
-                        }}
-                        className="p-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors disabled:opacity-30 cursor-pointer"
-                        title="Giảm số lượng"
-                      >
-                        <Minus className="w-3.5 h-3.5" />
-                      </button>
-                      <span className="text-xs font-black text-slate-900 w-6 text-center">
-                        {isOutOfStock ? 0 : (phoneQuantities[phone.id] || 1)}
-                      </span>
-                      <button
-                        type="button"
-                        disabled={isOutOfStock || (phoneQuantities[phone.id] || 1) >= availableStock}
-                        onClick={() => {
-                          const current = phoneQuantities[phone.id] || 1;
-                          if (current >= availableStock) {
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          disabled={isOutOfStock}
+                          onClick={(e) => {
+                            if (isOutOfStock) return;
+                            const qty = phoneQuantities[phone.id] || 1;
+                            const cap = phone.capacities?.[0];
+                            const col = phone.colors?.[0];
+                            const result = IShopStore.addToCart({
+                              productId: phone.id,
+                              type: 'phone',
+                              name: phone.name,
+                              slug: phone.slug,
+                              imageUrl: col?.imageUrl,
+                              color: col?.name,
+                              capacity: cap?.size,
+                              price: cap?.price || 0,
+                              originalPrice: cap?.originalPrice || cap?.price || 0,
+                              quantity: qty,
+                            });
+                            if (result.success) {
+                              kichHoatHieuUngThemGio(e, col?.imageUrl);
+                            }
                             setToastMessage({
-                              message: `Kho hiện chỉ còn ${availableStock} máy (${lowestCapacity?.size}). Không thể chọn thêm!`,
-                              type: 'error',
+                              message: result.message,
+                              type: result.success ? 'success' : 'error',
                             });
                             setTimeout(() => setToastMessage(null), 3000);
-                            return;
-                          }
-                          setPhoneQuantities((prev) => ({
-                            ...prev,
-                            [phone.id]: current + 1,
-                          }));
+                          }}
+                          className={`press-tactile py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm ${
+                            isOutOfStock
+                              ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                              : 'bg-slate-900 hover:bg-black text-white cursor-pointer'
+                          }`}
+                        >
+                          <ShoppingCart className={`w-3.5 h-3.5 ${isOutOfStock ? 'text-slate-400' : 'text-amber-400'}`} />
+                          <span>{isOutOfStock ? 'Hết Hàng' : 'Thêm Giỏ'}</span>
+                        </button>
+
+                        <Link
+                          href={`/DienThoai/${phone.slug}`}
+                          className="btn-gold press-tactile py-2.5 px-3 rounded-xl text-xs font-black text-center flex items-center justify-center gap-1 shadow-md text-white"
+                        >
+                          <span className="text-white">Chi Tiết</span>
+                          <ChevronRight className="w-3.5 h-3.5 text-white" />
+                        </Link>
+                      </div>
+
+                      <button
+                        onClick={() => {
+                          IShopStore.toggleComparison(phone.id);
+                          setCompareIds(IShopStore.getComparisonList());
                         }}
-                        className="p-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors disabled:opacity-30 cursor-pointer"
-                        title="Tăng số lượng"
+                        className={`press-tactile w-full py-2 rounded-xl text-xs font-bold border transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+                          isComparing
+                            ? 'bg-sky-100 text-sky-800 border-sky-300 font-bold shadow-sm'
+                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-slate-900 shadow-sm'
+                        }`}
                       >
-                        <Plus className="w-3.5 h-3.5" />
+                        <Scale className="w-3.5 h-3.5" />
+                        <span>{isComparing ? 'Đang so sánh' : 'So sánh model này'}</span>
                       </button>
                     </div>
                   </div>
-
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      disabled={isOutOfStock}
-                      onClick={() => {
-                        if (isOutOfStock) return;
-                        const qty = phoneQuantities[phone.id] || 1;
-                        const cap = phone.capacities?.[0];
-                        const col = phone.colors?.[0];
-                        const result = IShopStore.addToCart({
-                          productId: phone.id,
-                          type: 'phone',
-                          name: phone.name,
-                          slug: phone.slug,
-                          imageUrl: col?.imageUrl,
-                          color: col?.name,
-                          capacity: cap?.size,
-                          price: cap?.price || 0,
-                          originalPrice: cap?.originalPrice || cap?.price || 0,
-                          quantity: qty,
-                        });
-                        setToastMessage({
-                          message: result.message,
-                          type: result.success ? 'success' : 'error',
-                        });
-                        setTimeout(() => setToastMessage(null), 3000);
-                      }}
-                      className={`py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all ${
-                        isOutOfStock
-                          ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                          : 'bg-slate-900 hover:bg-black text-white hover:scale-[1.02] cursor-pointer'
-                      }`}
-                    >
-                      <ShoppingCart className={`w-3.5 h-3.5 ${isOutOfStock ? 'text-slate-400' : 'text-amber-400'}`} />
-                      <span>{isOutOfStock ? 'Hết Hàng' : 'Thêm Giỏ'}</span>
-                    </button>
-
-                    <Link
-                      href={`/DienThoai/${phone.slug}`}
-                      className="btn-gold py-2.5 px-3 rounded-xl text-xs font-black text-center flex items-center justify-center gap-1 shadow-md text-white hover:scale-[1.02] transition-all"
-                    >
-                      <span className="text-white">Chi Tiết</span>
-                      <ChevronRight className="w-3.5 h-3.5 text-white" />
-                    </Link>
-                  </div>
-
-                  <button
-                    onClick={() => {
-                      IShopStore.toggleComparison(phone.id);
-                      setCompareIds(IShopStore.getComparisonList());
-                    }}
-                    className={`w-full py-2 rounded-xl text-xs font-bold border transition-colors flex items-center justify-center gap-1.5 ${
-                      isComparing
-                        ? 'bg-sky-100 text-sky-800 border-sky-300 font-bold shadow-sm'
-                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-slate-900 shadow-sm'
-                    }`}
-                  >
-                    <Scale className="w-3.5 h-3.5" />
-                    <span>{isComparing ? 'Đang so sánh' : 'So sánh model này'}</span>
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                </MucHienTuanTu>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
 
         {filteredPhones.length > 6 && (
           <div className="flex justify-center pt-2">
@@ -1550,64 +1585,78 @@ export default function CustomerHomePage() {
 
       {/* 7. THANH ĐIỀU KHIỂN NỔI THÔNG MINH KHI CUỘN (Cyber Floating Scroll Cockpit) */}
       {/* 8. Floating Action Bar: Scroll Progress + Jump Links + Back to Top */}
-      {showScrollTop && (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 p-2 rounded-full bg-white/95 border border-amber-200/80 backdrop-blur-2xl shadow-xl animate-in slide-in-from-bottom-5 duration-300 text-slate-800">
-          {/* Scroll percentage badge */}
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-mono font-bold">
-            <span>{scrollProgress}%</span>
-          </div>
-
-          {/* Quick Anchor Jumps */}
-          <div className="hidden sm:flex items-center gap-1 text-xs text-slate-600 font-bold px-1">
-            <a
-              href="#about-shop"
-              className="px-2.5 py-1 rounded-full hover:bg-slate-100 hover:text-slate-900 transition-colors"
-            >
-              Về Shop
-            </a>
-            <a
-              href="#phones-showroom"
-              className="px-2.5 py-1 rounded-full hover:bg-slate-100 hover:text-slate-900 transition-colors"
-            >
-              iPhone
-            </a>
-            <a
-              href="#icare-desk"
-              className="px-2.5 py-1 rounded-full hover:bg-slate-100 hover:text-slate-900 transition-colors"
-            >
-              iCare
-            </a>
-          </div>
-
-          {/* Back to Top button */}
-          <button
-            onClick={scrollToTop}
-            className="p-2 sm:px-3 sm:py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-white font-black text-xs flex items-center gap-1 transition-all shadow-md shadow-amber-500/25 hover:scale-105 active:scale-95 cursor-pointer"
-            title="Cuộn lên đầu trang"
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.94 }}
+            transition={{ duration: 0.26, ease: MOTION_EASE }}
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 p-2 rounded-full bg-white/90 border border-amber-200/80 backdrop-blur-2xl shadow-xl text-slate-800"
           >
-            <ArrowUp className="w-4 h-4 text-white" />
-            <span className="hidden sm:inline text-white">Lên Đầu</span>
-          </button>
-        </div>
-      )}
+            {/* Scroll percentage badge */}
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-mono font-bold">
+              <span>{scrollProgress}%</span>
+            </div>
+
+            {/* Quick Anchor Jumps */}
+            <div className="hidden sm:flex items-center gap-1 text-xs text-slate-600 font-bold px-1">
+              <a
+                href="#about-shop"
+                className="px-2.5 py-1 rounded-full hover:bg-slate-100 hover:text-slate-900 transition-colors"
+              >
+                Về Shop
+              </a>
+              <a
+                href="#phones-showroom"
+                className="px-2.5 py-1 rounded-full hover:bg-slate-100 hover:text-slate-900 transition-colors"
+              >
+                iPhone
+              </a>
+              <a
+                href="#icare-desk"
+                className="px-2.5 py-1 rounded-full hover:bg-slate-100 hover:text-slate-900 transition-colors"
+              >
+                iCare
+              </a>
+            </div>
+
+            {/* Back to Top button */}
+            <button
+              onClick={scrollToTop}
+              className="press-tactile p-2 sm:px-3 sm:py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-white font-black text-xs flex items-center gap-1 shadow-md shadow-amber-500/25 cursor-pointer"
+              title="Cuộn lên đầu trang"
+            >
+              <ArrowUp className="w-4 h-4 text-white" />
+              <span className="hidden sm:inline text-white">Lên Đầu</span>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Toast thông báo đặt hàng & cảnh báo tồn kho */}
-      {toastMessage && (
-        <div
-          className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border animate-in slide-in-from-bottom duration-200 sm:max-w-md ${
-            toastMessage.type === 'error'
-              ? 'bg-red-950/95 text-red-100 border-red-500/80 shadow-red-950/50'
-              : 'bg-slate-900/95 text-white border-amber-400/40 shadow-slate-950/50'
-          }`}
-        >
-          {toastMessage.type === 'error' ? (
-            <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
-          ) : (
-            <Check className="w-5 h-5 text-emerald-400 shrink-0" />
-          )}
-          <span className="text-xs font-bold leading-relaxed">{toastMessage.message}</span>
-        </div>
-      )}
+      <AnimatePresence>
+        {toastMessage && (
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ duration: 0.24, ease: MOTION_EASE }}
+            className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border sm:max-w-md ${
+              toastMessage.type === 'error'
+                ? 'bg-red-950/95 text-red-100 border-red-500/80 shadow-red-950/50'
+                : 'bg-slate-900/95 text-white border-amber-400/40 shadow-slate-950/50'
+            }`}
+          >
+            {toastMessage.type === 'error' ? (
+              <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
+            ) : (
+              <Check className="w-5 h-5 text-emerald-400 shrink-0" />
+            )}
+            <span className="text-xs font-bold leading-relaxed">{toastMessage.message}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

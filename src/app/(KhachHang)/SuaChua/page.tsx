@@ -31,6 +31,7 @@ import confetti from 'canvas-confetti';
 import { IShopStore } from '@/ThuVien/KhoDuLieu';
 import { checkCustomerProfileCompleteness, isStrictVietnamPhone } from '@/ThuVien/KiemTraHopLe';
 import { IncompleteProfileCard, IncompleteProfileModal } from '@/ThanhPhan/DungChung/ThongBaoHoSoChuaDayDu';
+import { ThanhChiBaoTruot } from '@/ThanhPhan/DungChung/HieuUngChuyenDong';
 import {
   CustomerUser,
   RepairDeviceOption,
@@ -468,33 +469,30 @@ export default function RepairPriceListPage() {
           </div>
 
           <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto">
-            <button
-              onClick={() => setActiveTab('all')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${activeTab === 'all'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-                }`}
-            >
-              Tất cả hãng
-            </button>
-            <button
-              onClick={() => setActiveTab('iphone')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${activeTab === 'iphone'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-                }`}
-            >
-              Apple iPhone
-            </button>
-            <button
-              onClick={() => setActiveTab('samsung')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${activeTab === 'samsung'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-                }`}
-            >
-              Samsung Galaxy
-            </button>
+            {([
+              { id: 'all', label: 'Tất cả hãng' },
+              { id: 'iphone', label: 'Apple iPhone' },
+              { id: 'samsung', label: 'Samsung Galaxy' },
+            ] as const).map((tab) => {
+              const isSelected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`press-tactile relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                    isSelected ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {isSelected && (
+                    <ThanhChiBaoTruot
+                      layoutId="repair-brand-tab"
+                      className="rounded-lg bg-blue-600 shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 

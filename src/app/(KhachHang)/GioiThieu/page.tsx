@@ -13,6 +13,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import type { Metadata } from 'next';
+import { HienKhiCuon } from '@/ThanhPhan/DungChung/HieuUngChuyenDong';
 
 export const metadata: Metadata = {
   title: 'Giới Thiệu iShop Huy Hoàng - 10 Năm Khẳng Định Uy Tín Apple & iCare',
@@ -151,16 +152,15 @@ export default function AboutPage() {
           {commitments.map((c, idx) => {
             const Icon = c.icon;
             return (
-              <div
-                key={idx}
-                className="bg-white rounded-3xl p-8 border border-amber-200/80 shadow-sm hover:shadow-xl space-y-4 hover:border-amber-400/80 transition-all hover:scale-[1.01]"
-              >
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-tr ${c.color} flex items-center justify-center text-white shadow-md`}>
-                  <Icon className="w-7 h-7" />
+              <HienKhiCuon key={idx} delay={idx * 0.08} direction="up">
+                <div className="glass-card h-full bg-white rounded-3xl p-8 border border-amber-200/80 shadow-sm space-y-4">
+                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-tr ${c.color} flex items-center justify-center text-white shadow-md`}>
+                    <Icon className="w-7 h-7" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900">{c.title}</h3>
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">{c.desc}</p>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900">{c.title}</h3>
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">{c.desc}</p>
-              </div>
+              </HienKhiCuon>
             );
           })}
         </div>
@@ -179,16 +179,18 @@ export default function AboutPage() {
 
         <div className="relative border-l-2 border-amber-400 ml-3 sm:ml-12 lg:ml-32 space-y-8 sm:space-y-12 pl-6 sm:pl-10">
           {milestones.map((m, idx) => (
-            <div key={idx} className="relative group">
-              {/* Dot */}
-              <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-5 h-5 rounded-full bg-amber-500 border-4 border-white group-hover:scale-125 transition-transform shadow-md" />
+            <HienKhiCuon key={idx} delay={idx * 0.08} direction="up">
+              <div className="relative group">
+                {/* Dot */}
+                <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-5 h-5 rounded-full bg-amber-500 border-4 border-white group-hover:scale-125 transition-transform shadow-md" />
 
-              <div className="bg-white rounded-2xl p-6 border border-amber-200/80 shadow-sm space-y-2 hover:border-amber-400/80 hover:shadow-md transition-all">
-                <div className="text-sm font-black text-amber-600 font-mono tracking-wider">{m.year}</div>
-                <h4 className="text-xl font-bold text-slate-900">{m.title}</h4>
-                <p className="text-slate-600 text-sm leading-relaxed">{m.desc}</p>
+                <div className="bg-white rounded-2xl p-6 border border-amber-200/80 shadow-sm space-y-2 hover:border-amber-400/80 hover:shadow-md transition-all">
+                  <div className="text-sm font-black text-amber-600 font-mono tracking-wider">{m.year}</div>
+                  <h4 className="text-xl font-bold text-slate-900">{m.title}</h4>
+                  <p className="text-slate-600 text-sm leading-relaxed">{m.desc}</p>
+                </div>
               </div>
-            </div>
+            </HienKhiCuon>
           ))}
         </div>
       </section>

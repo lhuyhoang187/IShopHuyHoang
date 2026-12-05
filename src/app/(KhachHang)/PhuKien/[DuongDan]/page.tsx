@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ShieldCheck,
   RotateCcw,
@@ -21,6 +22,10 @@ import { IShopStore } from '@/ThuVien/KhoDuLieu';
 import { AccessoryProduct } from '@/ThuVien/KieuDuLieu';
 import { formatVND } from '@/ThuVien/ThanhToanVietQR';
 import VietQRModal from '@/ThanhPhan/KhachHang/HopThoaiVietQR';
+import {
+  MOTION_EASE,
+  kichHoatHieuUngThemGio,
+} from '@/ThanhPhan/DungChung/HieuUngChuyenDong';
 
 export default function AccessoryDetailPage() {
   const params = useParams();
@@ -56,7 +61,7 @@ export default function AccessoryDetailPage() {
     );
   }
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
     const result = IShopStore.addToCart({
       productId: accessory.id,
       type: 'accessory',
@@ -67,6 +72,10 @@ export default function AccessoryDetailPage() {
       originalPrice: accessory.originalPrice,
       quantity: quantity,
     });
+
+    if (result.success) {
+      kichHoatHieuUngThemGio(e, accessory.imageUrl);
+    }
 
     setToastMessage({
       message: result.message,
@@ -258,36 +267,42 @@ export default function AccessoryDetailPage() {
                   }
                   setIsVietQROpen(true);
                 }}
-                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01]"
+                className="press-tactile w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Zap className="w-4 h-4 text-amber-300 fill-current" />
                 <span>MUA NGAY (VIETQR)</span>
               </button>
 
               <button
-                onClick={handleAddToCart}
-                className="w-full py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.01]"
+                onClick={(e) => handleAddToCart(e)}
+                className="press-tactile w-full py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ShoppingCart className="w-4 h-4 text-amber-400" />
                 <span>Thêm Vào Giỏ ({quantity})</span>
               </button>
             </div>
 
-            {toastMessage && (
-              <div
-                className={`p-3.5 text-xs font-semibold rounded-xl text-center shadow-lg flex items-center justify-center gap-2 border animate-in fade-in duration-200 ${toastMessage.type === 'error'
-                    ? 'bg-red-950 text-red-100 border-red-500'
-                    : 'bg-emerald-600 text-white border-emerald-400'
-                  }`}
-              >
-                {toastMessage.type === 'error' ? (
-                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
-                ) : (
-                  <Check className="w-4 h-4 text-emerald-200 shrink-0" />
-                )}
-                <span>{toastMessage.message}</span>
-              </div>
-            )}
+            <AnimatePresence>
+              {toastMessage && (
+                <motion.div
+                  initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                  transition={{ duration: 0.22, ease: MOTION_EASE }}
+                  className={`p-3.5 text-xs font-semibold rounded-xl text-center shadow-lg flex items-center justify-center gap-2 border ${toastMessage.type === 'error'
+                      ? 'bg-red-950 text-red-100 border-red-500'
+                      : 'bg-emerald-600 text-white border-emerald-400'
+                    }`}
+                >
+                  {toastMessage.type === 'error' ? (
+                    <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                  ) : (
+                    <Check className="w-4 h-4 text-emerald-200 shrink-0" />
+                  )}
+                  <span>{toastMessage.message}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </div>

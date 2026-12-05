@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ShieldCheck,
   Truck,
@@ -23,6 +24,11 @@ import { IShopStore } from '@/ThuVien/KhoDuLieu';
 import { PhoneProduct, PhoneColor, PhoneCapacity, AccessoryProduct } from '@/ThuVien/KieuDuLieu';
 import { formatVND } from '@/ThuVien/ThanhToanVietQR';
 import VietQRModal from '@/ThanhPhan/KhachHang/HopThoaiVietQR';
+import {
+  MOTION_EASE,
+  ThanhChiBaoTruot,
+  kichHoatHieuUngThemGio,
+} from '@/ThanhPhan/DungChung/HieuUngChuyenDong';
 
 export default function PhoneDetailPage() {
   const params = useParams();
@@ -98,7 +104,7 @@ export default function PhoneDetailPage() {
     );
   };
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
     const result = IShopStore.addToCart({
       productId: phone.id,
       type: 'phone',
@@ -120,6 +126,8 @@ export default function PhoneDetailPage() {
       setTimeout(() => setToastMessage(null), 3500);
       return;
     }
+
+    kichHoatHieuUngThemGio(e, selectedColor.imageUrl);
 
     const failedCombos: string[] = [];
     comboItems
@@ -185,21 +193,33 @@ export default function PhoneDetailPage() {
               </span>
             </div>
 
-            {/* Product Active Image */}
+            {/* Product Active Image with Smooth Crossfade */}
             <div className="relative aspect-square max-w-md mx-auto rounded-3xl overflow-hidden my-4 bg-gradient-to-b from-slate-100 to-slate-200/80 border border-slate-200 p-6 flex items-center justify-center">
-              {selectedColor.imageUrl ? (
-                <img
-                  key={selectedColor.imageUrl}
-                  src={selectedColor.imageUrl}
-                  alt={`${phone.name} ${selectedColor.name}`}
-                  className="w-full h-full object-contain transition-all duration-500 animate-in fade-in"
-                />
-              ) : (
-                <div className="flex flex-col items-center justify-center gap-3 text-slate-400">
-                  <Smartphone className="w-16 h-16" />
-                  <span className="text-xs font-semibold">Chưa có ảnh cho phiên bản màu này</span>
-                </div>
-              )}
+              <AnimatePresence mode="wait">
+                {selectedColor.imageUrl ? (
+                  <motion.img
+                    key={selectedColor.imageUrl}
+                    src={selectedColor.imageUrl}
+                    alt={`${phone.name} ${selectedColor.name}`}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 1.03 }}
+                    transition={{ duration: 0.28, ease: MOTION_EASE }}
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <motion.div
+                    key="no-image"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="flex flex-col items-center justify-center gap-3 text-slate-400"
+                  >
+                    <Smartphone className="w-16 h-16" />
+                    <span className="text-xs font-semibold">Chưa có ảnh cho phiên bản màu này</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             <div className="text-xs text-slate-500 flex items-center justify-center gap-2">
@@ -208,10 +228,11 @@ export default function PhoneDetailPage() {
             </div>
           </div>
 
-          {/* Color Thumbnails Selector */}
+          {/* Color Thumbnails Selector with Sliding Indicator */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
             {phone.colors.map((c) => {
               const isColOut = Boolean(c.isOutOfStock || c.stock === 0);
+              const isThumbActive = selectedColor.id === c.id;
               return (
                 <button
                   key={c.id}
@@ -219,25 +240,33 @@ export default function PhoneDetailPage() {
                     setSelectedColor(c);
                     updateVariantStock(phone, c, selectedCapacity);
                   }}
-                  className={`p-2.5 rounded-2xl border text-center transition-all relative overflow-hidden cursor-pointer ${
-                    selectedColor.id === c.id
-                      ? isColOut
-                        ? 'border-red-400 bg-red-50 text-slate-900 shadow-sm scale-[1.03]'
-                        : 'border-amber-500 bg-amber-50 text-slate-900 shadow-sm scale-[1.03]'
+                  className={`press-tactile p-2.5 rounded-2xl border text-center transition-colors relative overflow-hidden cursor-pointer ${
+                    isThumbActive
+                      ? 'border-transparent text-slate-900 shadow-sm'
                       : isColOut
                       ? 'border-slate-200 bg-slate-100/80 text-slate-400 hover:bg-slate-100 opacity-70'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
+                  {isThumbActive && (
+                    <ThanhChiBaoTruot
+                      layoutId="detail-thumb-color"
+                      className={`rounded-2xl border-2 ${
+                        isColOut
+                          ? 'border-red-400 bg-red-50'
+                          : 'border-amber-500 bg-amber-50/95'
+                      }`}
+                    />
+                  )}
                   <div
                     style={{ backgroundColor: c.hex }}
-                    className="w-6 h-6 rounded-full mx-auto mb-1.5 border border-slate-300 shadow-sm"
+                    className="relative z-10 w-6 h-6 rounded-full mx-auto mb-1.5 border border-slate-300 shadow-sm"
                   />
-                  <span className={`text-[11px] font-bold block truncate ${isColOut ? 'line-through text-slate-400' : ''}`}>
+                  <span className={`relative z-10 text-[11px] font-bold block truncate ${isColOut ? 'line-through text-slate-400' : ''}`}>
                     {c.name.replace(/\s*\([^)]*\)/g, '').trim()}
                   </span>
                   {isColOut && (
-                    <span className="block text-[8px] font-black text-red-600 mt-0.5 leading-none">
+                    <span className="relative z-10 block text-[8px] font-black text-red-600 mt-0.5 leading-none">
                       Hết hàng
                     </span>
                   )}
@@ -370,17 +399,25 @@ export default function PhoneDetailPage() {
                       setSelectedCapacity(cap);
                       updateVariantStock(phone, selectedColor, cap);
                     }}
-                    className={`p-3.5 rounded-2xl border text-left transition-all relative overflow-hidden cursor-pointer ${
+                    className={`press-tactile p-3.5 rounded-2xl border text-left transition-colors relative overflow-hidden cursor-pointer ${
                       isSelected
-                        ? isCapOut
-                          ? 'border-red-400 bg-red-50/70 text-slate-900 shadow-sm scale-[1.02]'
-                          : 'border-amber-500 bg-amber-50 text-slate-900 shadow-sm scale-[1.02]'
+                        ? 'border-transparent text-slate-900 shadow-sm'
                         : isCapOut
                         ? 'border-slate-200 bg-slate-100/70 text-slate-500 hover:bg-slate-100 opacity-80'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1">
+                    {isSelected && (
+                      <ThanhChiBaoTruot
+                        layoutId="detail-capacity-active"
+                        className={`rounded-2xl border-2 ${
+                          isCapOut
+                            ? 'border-red-400 bg-red-50/80'
+                            : 'border-amber-500 bg-amber-50'
+                        }`}
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center justify-between gap-1">
                       <div className={`font-black text-base ${isCapOut ? 'line-through text-slate-500' : ''}`}>
                         {cap.size}
                       </div>
@@ -395,11 +432,11 @@ export default function PhoneDetailPage() {
                       )}
                     </div>
 
-                    <div className="text-xs text-amber-700 font-black mt-1">
+                    <div className="relative z-10 text-xs text-amber-700 font-black mt-1">
                       {formatVND(cap.price)}
                     </div>
                     {diff > 0 && (
-                      <div className="text-[10px] text-slate-500 mt-0.5 font-medium">
+                      <div className="relative z-10 text-[10px] text-slate-500 mt-0.5 font-medium">
                         +{formatVND(diff)}
                       </div>
                     )}
@@ -409,7 +446,7 @@ export default function PhoneDetailPage() {
             </div>
           </div>
 
-          {/* Color selector with Stock Count & In/Out-of-Stock Badges */}
+          {/* Color selector with Stock Count & Sliding Active Indicator */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <label className="text-xs font-extrabold text-slate-800 uppercase tracking-wider block">
@@ -444,17 +481,25 @@ export default function PhoneDetailPage() {
                       setSelectedColor(c);
                       updateVariantStock(phone, c, selectedCapacity);
                     }}
-                    className={`p-3 rounded-2xl border flex items-center justify-between gap-2 text-xs font-bold transition-all cursor-pointer ${
+                    className={`press-tactile relative overflow-hidden p-3 rounded-2xl border flex items-center justify-between gap-2 text-xs font-bold transition-colors cursor-pointer ${
                       isSelected
-                        ? isColOut
-                          ? 'border-red-400 bg-red-50/70 text-slate-900 shadow-sm'
-                          : 'border-amber-500 bg-amber-50 text-slate-900 shadow-sm'
+                        ? 'border-transparent text-slate-900 shadow-sm'
                         : isColOut
                         ? 'border-slate-200 bg-slate-100/70 text-slate-500 hover:bg-slate-100 opacity-80'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
+                    {isSelected && (
+                      <ThanhChiBaoTruot
+                        layoutId="detail-color-active"
+                        className={`rounded-2xl border-2 ${
+                          isColOut
+                            ? 'border-red-400 bg-red-50/80'
+                            : 'border-amber-500 bg-amber-50'
+                        }`}
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center gap-2.5 min-w-0">
                       <div
                         style={{ backgroundColor: c.hex }}
                         className="w-4 h-4 rounded-full border border-slate-300 shrink-0"
@@ -465,11 +510,11 @@ export default function PhoneDetailPage() {
                     </div>
 
                     {isColOut ? (
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-red-100 text-red-700 border border-red-200 shrink-0">
+                      <span className="relative z-10 px-1.5 py-0.5 rounded text-[9px] font-black bg-red-100 text-red-700 border border-red-200 shrink-0">
                         Hết hàng
                       </span>
                     ) : (
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                      <span className="relative z-10 px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
                         {colStock > 0 ? `Còn ${colStock}` : 'Sẵn hàng'}
                       </span>
                     )}
@@ -606,10 +651,10 @@ export default function PhoneDetailPage() {
                   }
                   setIsVietQROpen(true);
                 }}
-                className={`w-full py-4 px-4 rounded-2xl text-sm font-black flex items-center justify-center gap-2 shadow-md transition-all ${
+                className={`press-tactile w-full py-4 px-4 rounded-2xl text-sm font-black flex items-center justify-center gap-2 shadow-md ${
                   availableStockCount <= 0
                     ? 'bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-300'
-                    : 'btn-gold cursor-pointer hover:scale-[1.01]'
+                    : 'btn-gold cursor-pointer'
                 }`}
               >
                 {availableStockCount <= 0 ? (
@@ -628,11 +673,11 @@ export default function PhoneDetailPage() {
               {/* Add to Cart */}
               <button
                 disabled={availableStockCount <= 0}
-                onClick={handleAddToCart}
-                className={`w-full py-4 px-4 rounded-2xl font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-all ${
+                onClick={(e) => handleAddToCart(e)}
+                className={`press-tactile w-full py-4 px-4 rounded-2xl font-bold text-sm shadow-md flex items-center justify-center gap-2 ${
                   availableStockCount <= 0
                     ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
-                    : 'bg-slate-900 hover:bg-slate-800 text-white cursor-pointer hover:scale-[1.01]'
+                    : 'bg-slate-900 hover:bg-slate-800 text-white cursor-pointer'
                 }`}
               >
                 <ShoppingCart className="w-4 h-4 text-amber-300" />
@@ -643,7 +688,7 @@ export default function PhoneDetailPage() {
             {/* Compare button */}
             <button
               onClick={() => IShopStore.toggleComparison(phone.id)}
-              className={`w-full py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 border transition-all shadow-sm cursor-pointer ${
+              className={`press-tactile w-full py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 border shadow-sm cursor-pointer ${
                 isComparing
                   ? 'border-sky-400 bg-sky-50 text-sky-800 shadow-sm'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
@@ -658,22 +703,28 @@ export default function PhoneDetailPage() {
             </button>
 
             {/* Toast feedback */}
-            {toastMessage && (
-              <div
-                className={`p-4 rounded-2xl text-xs font-bold shadow-xl flex items-center gap-3 border animate-in slide-in-from-bottom duration-200 ${
-                  toastMessage.type === 'error'
-                    ? 'bg-red-950 text-red-100 border-red-500 shadow-red-950/50'
-                    : 'bg-emerald-700 text-white border-emerald-400 shadow-emerald-950/50'
-                }`}
-              >
-                {toastMessage.type === 'error' ? (
-                  <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
-                ) : (
-                  <Check className="w-5 h-5 text-emerald-200 shrink-0" />
-                )}
-                <span className="leading-relaxed">{toastMessage.message}</span>
-              </div>
-            )}
+            <AnimatePresence>
+              {toastMessage && (
+                <motion.div
+                  initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                  transition={{ duration: 0.22, ease: MOTION_EASE }}
+                  className={`p-4 rounded-2xl text-xs font-bold shadow-xl flex items-center gap-3 border ${
+                    toastMessage.type === 'error'
+                      ? 'bg-red-950 text-red-100 border-red-500 shadow-red-950/50'
+                      : 'bg-emerald-700 text-white border-emerald-400 shadow-emerald-950/50'
+                  }`}
+                >
+                  {toastMessage.type === 'error' ? (
+                    <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
+                  ) : (
+                    <Check className="w-5 h-5 text-emerald-200 shrink-0" />
+                  )}
+                  <span className="leading-relaxed">{toastMessage.message}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </div>

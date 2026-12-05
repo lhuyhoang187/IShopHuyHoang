@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X, Smartphone, Wrench, Headphones, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { IShopStore } from '@/ThuVien/KhoDuLieu';
 import { formatVND } from '@/ThuVien/ThanhToanVietQR';
+import { MOTION_EASE } from '@/ThanhPhan/DungChung/HieuUngChuyenDong';
 
 interface Props {
   isOpen: boolean;
@@ -74,11 +76,26 @@ export default function SmartSearchModal({ isOpen, onClose }: Props) {
     };
   }, [query, phones, accessories, repairCatalog]);
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden text-slate-800">
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: MOTION_EASE }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+          className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-900/55 backdrop-blur-md"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: -16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.96 }}
+            transition={{ duration: 0.24, ease: MOTION_EASE }}
+            className="relative w-full max-w-2xl bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl shadow-2xl overflow-hidden text-slate-800"
+          >
         {/* Search input header */}
         <div className="flex items-center px-4 py-3.5 border-b border-slate-200 gap-3">
           <Search className="w-5 h-5 text-amber-600 shrink-0" />
@@ -265,7 +282,9 @@ export default function SmartSearchModal({ isOpen, onClose }: Props) {
         <div className="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end text-xs text-slate-500">
           <span className="hidden sm:inline">Nhấn ESC để đóng</span>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
